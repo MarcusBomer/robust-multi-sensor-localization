@@ -1,61 +1,48 @@
-# msloc — 风险感知 DA-OGF 城市道路鲁棒定位研究项目
+# msloc — Risk-Aware DA-OGF Robust Urban Localization
 
-研究型个人作品集项目 / 硕士论文实验代码：
-**面向城市道路退化场景的 LiDAR-OXTS/IMU 风险感知融合定位**
+[English](README.md) | [中文](README_CN.md)
 
-> 建议先看：[PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md)。该文件按“论文、代码、实验结果、复现入口”的顺序整理了审查路径。
+Research-oriented personal portfolio project / master's-thesis experiment code:
+**Risk-Aware LiDAR-OXTS/IMU Fusion Localization for Degraded Urban-Road Scenarios**
+
+> For a structured review, start with [PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md), which organizes the reading path through the manuscript, code, experiment results, and reproduction entry points.
 >
-> 公开仓库保留源代码、测试、配置、论文材料与紧凑的实验结果；KITTI 原始数据、Hilti bag、模型缓存和本地环境不随仓库分发。数据目录与下载要求见 [DATA_LAYOUT.md](DATA_LAYOUT.md) 和 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)。
+> This public repository contains source code, tests, configurations, manuscript materials, and compact experiment artifacts. Raw KITTI data, Hilti bags, model caches, and local environments are not redistributed. See [DATA_LAYOUT.md](DATA_LAYOUT.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the data layout and download requirements.
 
-本项目研究一个实际部署问题：城市道路定位中，OXTS/GNSS-IMU 导航先验、
-KISS-ICP LiDAR 几何前端和学习型融合模型都会在特定场景下失效。核心方法为
-**KISS-DAOGF**（KISS-ICP + Degradation-Aware OOD-Guarded Fusion）：分布内正常帧使用学习融合；
-已知、可观测的 GPS/OXTS 速度中断交给退化增强 MLP；LiDAR 几何退化时降低几何
-分支权重；持续角速度零偏由滚动旋转创新触发 gyro-bias guard 和轻量 gyro-bias state；
-融合权重拆分为旋转/平移两部分；未知分布外帧由 Mahalanobis OOD 检测触发可解释回退，
-并在 KISS-ICP 质量可靠时回退到几何分支。
+This project studies a practical deployment problem: the OXTS/GNSS-IMU navigation prior, the KISS-ICP LiDAR geometric frontend, and learned fusion models can each fail under particular urban-road conditions. Its core method is **KISS-DAOGF** (KISS-ICP + Degradation-Aware OOD-Guarded Fusion). Learned fusion is used for nominal in-distribution frames; observable GPS/OXTS velocity outages are handled by a degradation-trained MLP; LiDAR geometric degradation reduces reliance on the geometric branch; persistent gyroscope bias is handled by a rolling-rotation-innovation trigger, a gyro-bias guard, and a lightweight gyro-bias state; rotation and translation fusion weights are separated; and unknown out-of-distribution frames trigger an interpretable Mahalanobis-OOD fallback to the geometric branch when KISS-ICP quality is reliable.
 
-当前最合适的论文定位是：**强 KISS-ICP 前端之上的轻量风险保护层**。短段平均结果有提升，
-但收益主要来自场景迁移压力记录和可控退化条件；在 KISS-ICP 已经很强的部分干净短段上，
-DA-OGF 并不总是优于单独几何前端。因此项目不应被包装成完整 LIO/SLAM 或全场景 SOTA 替代方案。
+The most appropriate research framing is **a lightweight risk-protection layer on top of a strong KISS-ICP frontend**. Short-protocol averages improve, but the gains primarily come from a scene-shift stress record and controlled degradations. On clean short segments where KISS-ICP is already strong, DA-OGF is not consistently better than the standalone geometric frontend. The project therefore should not be presented as a complete LIO/SLAM system or a universal SOTA replacement.
 
-## 项目亮点
+## Project Highlights
 
-- **主方法明确**：DA-OGF 将“已知导航退化”和“未知 OOD”分开处理，避免朴素
-  Robust+OOD 把速度中断误回退到解析规则；新增风险路由可说明何时用 MLP、
-  何时回退解析/EKF/几何分支。
-- **场景叙事明确**：KITTI 记录按长距离城市环线、城市转弯/交叉口、场景迁移
-  压力记录和低速城市短路段解释，而不是只堆序列编号。
-- **退化主题更完整**：支持 OXTS 速度噪声、角速度零偏、速度中断，以及 LiDAR
-  随机点丢失、径向噪声、平面化和走廊式横向压缩等人为退化。
-- **实验链条完整**：主线统一使用 KISS-ICP 作为点云前端，比较 KISS-ICP LiDAR、
-  Analytical、SE(3)-EKF、Clean/Robust MLP、OOD-Guarded MLP 和 KISS-DAOGF。
-- **边界分析充分**：不仅报告有效结果，也明确指出 full protocol 长时一致性、
-  部分短段不优于 KISS-ICP、轻量 gyro-bias state 的状态建模边界、Hilti 非道路场景回退策略不足
-  和当前 KISS-derived 质量字段仍不能替代 KISS-ICP 内部协方差/退化日志。
-- **可复现入口清晰**：主要实验脚本、输出 JSON、LaTeX 表格和论文 PDF 均保留。
+- **Clear main method:** DA-OGF separates known navigation degradation from unknown OOD conditions, avoiding the error of a naive Robust+OOD policy that sends velocity outages back to analytical rules. Its risk router explains when to use the MLP and when to fall back to analytical, EKF, or geometric branches.
+- **Clear scene narrative:** KITTI records are interpreted as a long urban loop, urban turns/intersections, a scene-shift stress record, and a low-speed urban short route rather than as a list of sequence identifiers.
+- **More complete degradation theme:** Supports OXTS velocity noise, gyroscope bias, and velocity outages, together with synthetic LiDAR random point loss, radial noise, planarization, and corridor-like lateral compression.
+- **Complete experiment chain:** The main line standardizes KISS-ICP as the point-cloud frontend and compares KISS-ICP LiDAR, Analytical, SE(3)-EKF, Clean/Robust MLP, OOD-Guarded MLP, and KISS-DAOGF.
+- **Explicit boundary analysis:** Reports useful cases while also documenting full-protocol long-horizon consistency, short segments where KISS-ICP wins, limits of the lightweight gyro-bias state, inadequate fallback behavior on non-road Hilti scenes, and the fact that current KISS-derived quality fields do not replace KISS-ICP internal covariance or degradation logs.
+- **Clear reproduction entry points:** Main experiment scripts, output JSON files, LaTeX tables, and manuscript PDFs are retained.
 
-## 核心结论
+## Core Findings
 
-| 问题 | 结论 | 证据 |
+| Question | Finding | Evidence |
 |------|------|------|
-| KISS-DAOGF 是否有效 | 短段四段平均 ATE 为 0.49m，优于 KISS-ICP LiDAR 的 0.64m；但收益主要来自场景迁移压力记录 | `outputs/kiss_daogf_results_short.json` |
-| 场景迁移压力如何处理 | 场景迁移压力记录中 KISS-DAOGF 将 KISS-ICP LiDAR 的 1.72m 降至 0.45m | `outputs/tables/short/table_kiss_daogf_main.tex` |
-| 学习型融合何时使用 | Clean/Robust MLP 在部分条件下有效，但 OOD、gyro bias 和固定回退会失效，需要风险路由选择分支 | `outputs/kiss_daogf_results_short.json` |
-| 退化场景是否稳定 | 速度噪声、GPS/OXTS dropout 和中强 gyro bias 下 KISS-DAOGF 保持稳定 | `outputs/tables/short/table_kiss_daogf_degradation.tex` |
-| 风险保护是否有效 | 退化网格下 KISS-DAOGF 最坏 ATE 为 1.72m、失效率 0.0%；Robust MLP 最坏 ATE 为 17.44m、失效率 18.8% | `outputs/risk_protection_summary_short.json` |
-| 路由质量如何量化 | 路由标签 F1/混淆矩阵用于诊断分支选择；dropout F1 为 100.0%，gyro bias F1 为 64.5%，不等同于完整通用退化检测器 | `outputs/tables/short/table_kiss_daogf_detection_f1.tex` |
-| 失败边界在哪里 | full protocol 平均 2.82m，仍略高于 KISS-ICP 的 2.76m，长时一致性仍需状态建模 | `outputs/kiss_daogf_results_full.json` |
-| 外部分布表现如何 | Hilti 非道路场景被 100% 判为 OOD；几何质量好时应回退到 LiDAR 几何分支 | `outputs/hilti_external_results_short.json` |
-| 道路记录如何描述 | 500 帧前缀 OXTS 质量字段均为 nominal；道路角色是评估组织方式，不是实测退化标签 | `outputs/scene_profiles_short.json` |
-| KISS-ICP 能否作为主线 | 可以；主评估已统一使用 KISS-ICP + DA-OGF | `scripts/run_kiss_daogf_evaluation.py` |
-| FAST-LIO2/LIO-SAM 如何补 | 先提供同协议接入表，不伪造结果；运行外部方法后填入 `outputs/external_baselines/strong_baselines_short.json` | `configs/external_baselines_template.json`, `scripts/build_external_baseline_table.py` |
+| Is KISS-DAOGF effective? | Its four-sequence short-protocol mean ATE is 0.49m, below KISS-ICP LiDAR's 0.64m; the gain is primarily from the scene-shift stress record. | `outputs/kiss_daogf_results_short.json` |
+| How is scene-shift stress handled? | On the scene-shift stress record, KISS-DAOGF reduces KISS-ICP LiDAR ATE from 1.72m to 0.45m. | `outputs/tables/short/table_kiss_daogf_main.tex` |
+| When is learned fusion used? | Clean/Robust MLP is useful in some conditions, but OOD, gyroscope bias, and fixed fallbacks can fail; a risk router must select the branch. | `outputs/kiss_daogf_results_short.json` |
+| Is it stable under degradation? | KISS-DAOGF remains stable under velocity noise, GPS/OXTS dropout, and moderate-to-strong gyroscope bias. | `outputs/tables/short/table_kiss_daogf_degradation.tex` |
+| Does risk protection help? | Across the degradation grid, KISS-DAOGF has worst-case ATE 1.72m and 0.0% failure rate; Robust MLP has worst-case ATE 17.44m and 18.8% failure rate. | `outputs/risk_protection_summary_short.json` |
+| How is routing quality quantified? | Routing-label F1 and confusion matrices diagnose branch selection; dropout F1 is 100.0% and gyroscope-bias F1 is 64.5%, which is not a general degradation-detector evaluation. | `outputs/tables/short/table_kiss_daogf_detection_f1.tex` |
+| Where is the failure boundary? | The full-protocol mean is 2.82m, still slightly above KISS-ICP's 2.76m; long-horizon consistency still needs state modeling. | `outputs/kiss_daogf_results_full.json` |
+| What happens out of distribution? | The Hilti non-road scene is classified as OOD 100% of the time; when geometry quality is good, the method should fall back to the LiDAR geometric branch. | `outputs/hilti_external_results_short.json` |
+| How are road records described? | OXTS quality fields are nominal in the 500-frame prefixes; road roles organize evaluation and are not measured degradation labels. | `outputs/scene_profiles_short.json` |
+| Can KISS-ICP be the main line? | Yes. The main evaluation is standardized on KISS-ICP + DA-OGF. | `scripts/run_kiss_daogf_evaluation.py` |
+| How should FAST-LIO2/LIO-SAM be added? | Provide a same-protocol integration table first; do not fabricate results. Populate `outputs/external_baselines/strong_baselines_short.json` after running external methods. | `configs/external_baselines_template.json`, `scripts/build_external_baseline_table.py` |
 
-## 关键结果（旧四段 500-frame 统一评估，固定 LORO）
+## Key Results (Legacy Four-Sequence, 500-Frame Unified Evaluation with Fixed LORO)
 
-| 方法 | 长距离城市环线 | 城市转弯/交叉口 | 场景迁移压力 | 低速城市短路段 |
+| Method | Long urban loop | Urban turns / intersections | Scene-shift stress | Low-speed urban short route |
 |------|:-----------:|:-----------:|:-----------:|:-----------:|
-| OXTS/IMU Only (组合导航) | 1.01 | 0.79 | 1.44 | 0.86 |
+| OXTS/IMU Only (integrated navigation) | 1.01 | 0.79 | 1.44 | 0.86 |
 | KISS-ICP LiDAR | 0.45 | 0.22 | 1.72 | 0.16 |
 | KISS-DAOGF/Analytical | 0.56 | 0.42 | 1.26 | 0.44 |
 | KISS-DAOGF/EKF | 1.00 | 0.76 | 1.46 | 0.85 |
@@ -64,11 +51,9 @@ DA-OGF 并不总是优于单独几何前端。因此项目不应被包装成完�
 | KISS-DAOGF/OOD-Guarded MLP | 0.45 | 0.36 | 2.17 | 0.33 |
 | KISS-DAOGF | 0.64 | 0.64 | 0.45 | 0.24 |
 
-这张表的正确读法不是“DA-OGF 每段都赢”。在 00/05/07 等 KISS-ICP 已经很强的短段上，
-单独几何前端仍更低；DA-OGF 的主要价值是修复 06 场景迁移压力段，并在可控退化下避免学习分支或固定 fallback 崩溃。
-下一版方法应进一步发展风险触发式少扰动策略：无明显风险时尽量保留强几何输出，有风险时再进入融合/回退。
+The correct interpretation is not that DA-OGF wins on every segment. On short 00/05/07 segments where KISS-ICP is already strong, the standalone geometric frontend remains lower. DA-OGF's primary value is repairing the sequence-06 scene-shift stress case and preventing a learned branch or fixed fallback from collapsing under controlled degradation. The next method iteration should favor risk-triggered minimal intervention: retain the strong geometric output when no clear risk is present, and enter fusion or fallback only when risk is detected.
 
-## 方法概览
+## Method Overview
 
 ```text
 OXTS (GPS/IMU) -> navigation prior --------------------.
@@ -87,10 +72,12 @@ DA-OGF:
   normal frame            -> learned fusion
 ```
 
-点云前端：KISS-ICP 作为期刊主线 LiDAR 运动估计，输出相邻帧 LiDAR 增量。  
-融合策略：解析融合、SE(3) EKF、MLP、退化增强 MLP、DA-OGF。
 
-## 可复现实验
+The point-cloud frontend is KISS-ICP, which estimates consecutive LiDAR increments for the journal main line.
+
+Fusion strategies are Analytical fusion, SE(3) EKF, MLP, degradation-trained MLP, and DA-OGF.
+
+## Reproducible Experiments
 
 Python 3.10+:
 
@@ -98,14 +85,14 @@ Python 3.10+:
 pip install -e ".[dev]"
 ```
 
-数据要求：
+Data requirements:
 
-- KITTI odometry: 当前本地协议已接入 00、01、02、04、05、06、07；原始数据不包含在本仓库中。论文现有主表仍是 00、05、06、07 的旧四段结果，新增序列需要重跑后再写入论文。
-- 可选外部验证：Hilti 2021 `uzh_tracking_area_run2.bag`
-- 默认读取项目内 `dataset/`；也可设置 `MSLOC_DATA_ROOT` 指向其他 KITTI 数据根目录
-- 本地数据目录说明见：[DATA_LAYOUT.md](DATA_LAYOUT.md)
+- KITTI odometry: the local protocol includes 00, 01, 02, 04, 05, 06, and 07; raw data is not included in this repository. Existing manuscript main tables still report the legacy four-sequence 00/05/06/07 results; new sequences must be rerun before being added to the manuscript.
+- Optional external validation: Hilti 2021 `uzh_tracking_area_run2.bag`
+- The default data root is the repository's `dataset/`; alternatively, set `MSLOC_DATA_ROOT` to another KITTI data root.
+- See [DATA_LAYOUT.md](DATA_LAYOUT.md) for the local data layout.
 
-主要入口：
+Main entry points:
 
 ```bash
 python scripts/run_unified_evaluation.py
@@ -120,45 +107,45 @@ python scripts/build_kiss_daogf_cache.py
 python scripts/run_kiss_daogf_evaluation.py
 ```
 
-论文编译：
+Compile the thesis:
 
 ```bash
 cd thesis
 xelatex -interaction=nonstopmode main.tex
 ```
 
-测试：
+Run tests:
 
 ```bash
 .venv/bin/pytest -q
 ```
 
-## 作品集阅读路径
+## Portfolio Reading Path
 
-- 项目摘要：[docs/portfolio_summary.md](docs/portfolio_summary.md)
-- 论文 PDF：[thesis/main.pdf](thesis/main.pdf)
-- 主方法实现与实验脚本：`scripts/run_kiss_daogf_evaluation.py`
-- 统一评估结果：`outputs/kiss_daogf_results_short.json`
-- KISS-DAOGF 主表：`outputs/tables/short/table_kiss_daogf_main.tex`
-- KISS-DAOGF 退化表：`outputs/tables/short/table_kiss_daogf_degradation.tex`
-- DA-OGF 消融表：`outputs/tables/short/table_da_ogf_ablation.tex`
-- 路由质量表：`outputs/tables/short/table_kiss_daogf_detection_quality.tex`
-- 路由标签 F1/混淆矩阵：`outputs/tables/short/table_kiss_daogf_detection_f1.tex`, `outputs/tables/short/table_kiss_daogf_detection_confusion.tex`
-- Hilti 外部验证表：`outputs/tables/short/table_hilti_external.tex`
-- 道路场景画像：`outputs/tables/short/table_scene_profiles.tex`
+- Project summary: [docs/portfolio_summary.md](docs/portfolio_summary.md)
+- Thesis PDF: [thesis/main.pdf](thesis/main.pdf)
+- Main method implementation and experiment script: `scripts/run_kiss_daogf_evaluation.py`
+- Unified evaluation results: `outputs/kiss_daogf_results_short.json`
+- KISS-DAOGF main table: `outputs/tables/short/table_kiss_daogf_main.tex`
+- KISS-DAOGF degradation table: `outputs/tables/short/table_kiss_daogf_degradation.tex`
+- DA-OGF ablation table: `outputs/tables/short/table_da_ogf_ablation.tex`
+- Routing-quality table: `outputs/tables/short/table_kiss_daogf_detection_quality.tex`
+- Routing-label F1/confusion matrix: `outputs/tables/short/table_kiss_daogf_detection_f1.tex`, `outputs/tables/short/table_kiss_daogf_detection_confusion.tex`
+- Hilti external-validation table: `outputs/tables/short/table_hilti_external.tex`
+- Road-scene profiles: `outputs/tables/short/table_scene_profiles.tex`
 
-## 限制
+## Limitations
 
-- 当前系统是强 LiDAR 前端之上的轻量风险融合研究平台，不是 LIO-SAM / FAST-LIO 的替代品。
-- 主线点云前端已切换到 KISS-ICP；历史弱前端代码仅作为消融/兼容入口保留。
-- 短段平均收益主要来自场景迁移压力记录；在 KISS-ICP 很强的干净短段上，DA-OGF 可能扰动几何前端。
-- MLP 使用每段道路记录约 500 帧、6 维手工特征，泛化依赖场景覆盖。
-- KITTI OXTS 不提供原始 GNSS 伪距或多路径标签；多路径应作为导航先验退化动机和可控模拟项，而不是直接按记录编号断言。
-- 00/01/02/04/05/06/07 的 500 帧前缀抽样 OXTS 质量字段均为 nominal，真实导航退化仍主要依靠可控注入验证。
-- DA-OGF 对速度噪声、GPS/OXTS 速度中断和角速度零偏稳定，但 full protocol 长时一致性仍需要显式状态建模。
-- Hilti 外部验证显示，非道路场景下 fallback policy 需要感知几何质量。
-- KISS-ICP 质量路由已接入：短协议缓存会导出 KISS-derived `registration_rmse`、`fitness`、`inlier_ratio` 等字段，DA-OGF 会优先用这些质量量阻断不可靠的直通/几何回退；若缓存只有 poses，则使用 LiDAR-导航不一致代理量。真正的 KISS-ICP 内部协方差/局部地图退化日志仍属于后续增强。
+- This system is a lightweight risk-aware fusion research platform on top of a strong LiDAR frontend, not a replacement for LIO-SAM or FAST-LIO.
+- The main point-cloud frontend is KISS-ICP; historical weak-frontend code remains only for ablation and compatibility entry points.
+- The short-protocol average gain mainly comes from the scene-shift stress record; on clean short segments with strong KISS-ICP, DA-OGF can perturb the geometric frontend.
+- The MLP uses roughly 500 frames and six hand-engineered features per road record, so generalization depends on scene coverage.
+- KITTI OXTS does not provide raw GNSS pseudoranges or multipath labels. Multipath is a motivation for degraded navigation priors and controlled simulation, not a condition that can be asserted from a record identifier.
+- The sampled 500-frame prefixes of 00/01/02/04/05/06/07 all have nominal OXTS quality fields, so real navigation degradation is still evaluated primarily through controlled injection.
+- DA-OGF is stable under velocity noise, GPS/OXTS velocity outages, and gyroscope bias, but full-protocol long-horizon consistency still requires explicit state modeling.
+- Hilti external validation shows that the fallback policy needs geometry-quality awareness in non-road scenes.
+- KISS-ICP quality routing is integrated: short-protocol caches export KISS-derived `registration_rmse`, `fitness`, `inlier_ratio`, and related fields. DA-OGF preferentially uses these quantities to block unreliable pass-through or geometric fallback; caches containing only poses use a LiDAR-navigation disagreement proxy. Native KISS-ICP internal covariance and local-map degradation logs remain future enhancements.
 
-## 许可证
+## License
 
 MIT
