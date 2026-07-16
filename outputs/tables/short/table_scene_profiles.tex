@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{KITTI城市道路记录的场景角色与OXTS质量统计。记录编号仅用于复现定位；论文分析按道路场景和退化压力组织。OXTS质量由500帧前缀内的等间隔样本估计。}
+\label{tab:scene_profiles}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrrr@{}}
+\toprule
+\textbf{Record} & \textbf{Road context} & \textbf{Role} & \textbf{Nav quality} & \textbf{Samples} & \textbf{Pos acc.} & \textbf{Vel acc.} & \textbf{Sat.} \\
+\midrule
+  00 & Urban long-loop driving record & Long urban route for drift and cross-area generalization & nominal & 10 & 0.08 & 0.020 & 6.5 \\
+  01 & Highway sparse-structure driving record & High-speed and sparse-geometry stress for LiDAR/navigation trust allocation & nominal & 10 & 0.12 & 0.022 & 11.8 \\
+  02 & Long urban/suburban driving record & Long-route generalization and accumulated drift stress & nominal & 10 & 0.24 & 0.039 & 8.5 \\
+  04 & Short low-speed urban driving record & Short-sequence sanity check with limited sample count & nominal & 10 & 0.11 & 0.024 & 7.8 \\
+  05 & Urban road with turns and intersections & Motion-pattern variation and local geometry change & nominal & 10 & 0.05 & 0.016 & 8.7 \\
+  06 & Urban distribution-shift stress record & Scene OOD and learned-fusion failure diagnosis & nominal & 10 & 0.02 & 0.012 & 10.0 \\
+  07 & Urban short low-speed record & Low-speed local consistency and dense-structure check & nominal & 10 & 0.04 & 0.017 & 8.2 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

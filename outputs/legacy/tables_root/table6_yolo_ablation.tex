@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{YOLO dynamic object filtering ablation for stereo VO.
+YOLO filtering improves translation accuracy on Seq 05 (13.42\% vs 19.59\% RPE\textsubscript{t})
+but degrades performance on Seq 07, suggesting sequence-dependent
+effectiveness of dynamic object removal.}
+\label{tab:yolo_ablation}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Seq} & \textbf{Method} & \textbf{ATE (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r}} & \textbf{Time (s)} \\
+\midrule
+  05 & Stereo VO (no YOLO) & 2.23 & 19.59 & 3.79 & 477 \\
+  05 & Stereo VO + YOLO & 2.08 & 13.42 & 8.30 & 48 \\
+\midrule
+  07 & Stereo VO (no YOLO) & 1.22 & 17.86 & 9.76 & 404 \\
+  07 & Stereo VO + YOLO & 3.44 & 37.79 & 26.16 & 43 \\
+\bottomrule
+\end{tabular}
+\end{table}

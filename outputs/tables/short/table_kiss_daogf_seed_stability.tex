@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Seed stability of the KISS-ICP + DA-OGF fusion head. Values are ATE(Sim3) mean$\pm$std in metres over repeated MLP initializations; the leave-one-record split and KISS-ICP frontend are fixed.}
+\label{tab:kiss_daogf_seed_stability}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method} & \textbf{long urban loop} & \textbf{turns/intersections} & \textbf{scene-shift stress} & \textbf{low-speed urban} & \textbf{Overall} \\
+\midrule
+  KISS-DAOGF/Clean MLP & 0.41$\pm$0.02 & 0.33$\pm$0.03 & 0.84$\pm$0.18 & 0.48$\pm$0.02 & 0.51$\pm$0.22 \\
+  KISS-DAOGF/Robust MLP & 0.42$\pm$0.03 & 0.33$\pm$0.01 & 1.08$\pm$0.20 & 0.33$\pm$0.01 & 0.54$\pm$0.34 \\
+  KISS-DAOGF & 0.62$\pm$0.01 & 0.61$\pm$0.01 & 0.60$\pm$0.13 & 0.23$\pm$0.00 & 0.52$\pm$0.18 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{固定LOO协议下的退化感知OOD保护融合结果。数值为四条序列平均ATE(Sim3)，负$\Delta$表示优于clean-only MLP。}
+\label{tab:robust_training}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Degradation} & \textbf{Level} & \textbf{Clean-only MLP} & \textbf{Robust MLP} & \textbf{DA-OGF} & \textbf{$\Delta_{\text{DA}}$ \%} & \textbf{Fallback \%} \\
+\midrule
+  Velocity Noise & Clean & 1.73 & 1.74 & 1.61 & -6.9 & 16.4 \\
+  Velocity Noise & $\sigma=0.01$ m/s & 1.73 & 1.74 & 1.62 & -6.2 & 16.9 \\
+  Velocity Noise & $\sigma=0.05$ m/s & 1.73 & 1.74 & 1.62 & -6.7 & 16.5 \\
+  Velocity Noise & $\sigma=0.10$ m/s & 1.73 & 1.74 & 1.60 & -7.3 & 17.1 \\
+\addlinespace
+  Gyro Bias & Clean & 1.73 & 1.74 & 1.61 & -6.9 & 16.4 \\
+  Gyro Bias & b=0.01 rad/s & 3.39 & 3.39 & 3.84 & +13.3 & 17.2 \\
+  Gyro Bias & b=0.05 rad/s & 15.31 & 15.33 & 16.20 & +5.8 & 20.2 \\
+  Gyro Bias & b=0.10 rad/s & 31.22 & 31.82 & 32.37 & +3.7 & 25.0 \\
+\addlinespace
+  GPS Dropout & Clean & 1.73 & 1.74 & 1.61 & -6.9 & 16.4 \\
+  GPS Dropout & 30s/5s & 9.05 & 2.05 & 2.07 & -77.1 & 13.0 \\
+  GPS Dropout & 30s/10s & 23.18 & 4.32 & 4.35 & -81.2 & 9.1 \\
+  GPS Dropout & 30s/20s & 34.76 & 6.78 & 6.81 & -80.4 & 1.5 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+}
+\end{table}

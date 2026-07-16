@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{相关多传感器定位方法与本文DA-OGF的对比}
+\label{tab:related_work_comparison}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{2.8cm}p{3.3cm}p{3.5cm}p{4.1cm}@{}}
+\toprule
+\textbf{方法} & \textbf{传感器/框架} & \textbf{核心机制} & \textbf{鲁棒性处理} & \textbf{与本文的主要差异} \\
+\midrule
+LIO-SAM~\cite{shan2020lio} & LiDAR+IMU，因子图 & IMU预积分、LiDAR特征因子、滑动窗口平滑与建图 & 通过局部地图、关键帧和因子图约束抑制漂移 & 侧重紧耦合建图与平滑优化，未显式区分已知传感器退化与未知分布外场景。 \\
+\addlinespace
+FAST-LIO2~\cite{xu2022fastlio2} & LiDAR+IMU，迭代EKF & 原始点到局部地图直接配准，增量kd-tree维护地图 & 高效点到地图更新提升快速运动和稀疏场景下的鲁棒性 & 以高性能LIO系统为目标，融合权重由滤波模型隐式决定，非面向退化/OOD门控。 \\
+\addlinespace
+KISS-ICP~\cite{vizzo2023kiss} & LiDAR-only，scan-to-map & Point-to-Point ICP、自适应对应阈值、局部体素地图 & 通过简化前端、鲁棒核和局部地图获得强泛化 & 不使用IMU或退化感知融合；本文将其作为外部强基线校准scan-to-map优势。 \\
+\addlinespace
+Super Odometry~\cite{zhao2021superodometry} & LiDAR+视觉+IMU，多模态里程计 & IMU-centric粗到精估计，视觉/激光里程计约束IMU偏置 & 面向地下等感知退化环境，依赖多模态互补 & 系统更重且模态更多；本文聚焦轻量LiDAR-IMU帧间融合及可解释门控。 \\
+\addlinespace
+Data-model dual-driven fusion~\cite{li2024dualdriven} & LiDAR+IMU，数据-模型双驱动EKF & LiDAR/IMU特征编码器自适应调整模型参数并估计不确定性 & 通过数据驱动不确定性增强复杂运动和退化场景适应性 & 与本文同样强调学习+模型融合，但本文进一步将已知速度中断与未知OOD分开处理。 \\
+\addlinespace
+导航故障检测融合~\cite{lee2024adaptive,wang2024faultdetection} & GNSS/IMU/\allowbreak LiDAR，AKF或因子图 & GNSS故障检测、传感器权重优化、FDIR/IMM机制 & 面向城市峡谷和GNSS异常的容错导航 & 主要围绕GNSS故障与全局导航；本文面向LiDAR-IMU局部里程计中的特征OOD与OXTS速度退化。 \\
+\addlinespace
+\textbf{本文DA-OGF} & LiDAR+OXTS/\allowbreak IMU，轻量帧间融合 & Robust MLP学习已知退化，Mahalanobis OOD检测未知分布外帧，解析融合兜底 & 已知GPS/OXTS速度中断走退化增强分支，未知OOD回退解析规则，并用消融验证两级门控必要性 & 在轻量框架内显式建模“已知退化”和“未知OOD”的不同处理路径，重点提升学习融合的安全边界。 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

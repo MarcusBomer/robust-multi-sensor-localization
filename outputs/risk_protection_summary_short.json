@@ -1,0 +1,115 @@
+{
+  "failure_threshold_m": 2.0,
+  "method_rows": [
+    {
+      "method": "KISS-ICP LiDAR",
+      "mean_clean_ate": 0.8286613338155109,
+      "worst_clean_ate": 2.632809150581129,
+      "clean_failure_rate_pct": 14.285714285714285,
+      "mean_degradation_ate": 0.8286613338155107,
+      "worst_degradation_ate": 2.632809150581129,
+      "degradation_failure_rate_pct": 14.285714285714285,
+      "delta_worst_vs_kiss_pct": 0.0
+    },
+    {
+      "method": "KISS-DAOGF/Robust MLP",
+      "mean_clean_ate": 0.8256714361460223,
+      "worst_clean_ate": 2.634431614701563,
+      "clean_failure_rate_pct": 14.285714285714285,
+      "mean_degradation_ate": 2.255065884328444,
+      "worst_degradation_ate": 20.872183207042283,
+      "degradation_failure_rate_pct": 29.761904761904763,
+      "delta_worst_vs_kiss_pct": 692.7723588485422
+    },
+    {
+      "method": "KISS-DAOGF",
+      "mean_clean_ate": 0.6787363032330543,
+      "worst_clean_ate": 1.6522905775150138,
+      "clean_failure_rate_pct": 0.0,
+      "mean_degradation_ate": 1.1168558298615525,
+      "worst_degradation_ate": 22.016812123864252,
+      "degradation_failure_rate_pct": 8.333333333333332,
+      "delta_worst_vs_kiss_pct": 736.2479338468029
+    }
+  ],
+  "route_rows": {
+    "Clean": {
+      "known_dropout_recall_pct": 0.0,
+      "dropout_misfallback_pct": 0.0,
+      "non_dropout_protected_pct": 31.74019607843137,
+      "protected_pct": 31.74019607843137
+    },
+    "Velocity Noise": {
+      "known_dropout_recall_pct": 0.0,
+      "dropout_misfallback_pct": 0.0,
+      "non_dropout_protected_pct": 31.763174019607842,
+      "protected_pct": 31.763174019607842
+    },
+    "Gyro Bias": {
+      "known_dropout_recall_pct": 0.0,
+      "dropout_misfallback_pct": 0.0,
+      "non_dropout_protected_pct": 68.73468137254902,
+      "protected_pct": 68.73468137254902
+    },
+    "GPS Dropout": {
+      "known_dropout_recall_pct": 100.0,
+      "dropout_misfallback_pct": 0.0,
+      "non_dropout_protected_pct": 22.622061482820975,
+      "protected_pct": 19.16360294117647
+    }
+  },
+  "dropout_episode_rows": [
+    {
+      "scenario": "Clean",
+      "frames": 3264.0,
+      "dropout_frames": 0.0,
+      "episode_count": 0.0,
+      "fully_guarded_episodes": 0.0,
+      "mean_episode_len_frames": 0.0,
+      "frame_recall_pct": 0.0,
+      "episode_recall_pct": 0.0,
+      "misfallback_pct": 0.0,
+      "mlp_leak_pct": 0.0,
+      "max_misrouted_run_frames": 0.0
+    },
+    {
+      "scenario": "Velocity Noise",
+      "frames": 13056.0,
+      "dropout_frames": 0.0,
+      "episode_count": 0.0,
+      "fully_guarded_episodes": 0.0,
+      "mean_episode_len_frames": 0.0,
+      "frame_recall_pct": 0.0,
+      "episode_recall_pct": 0.0,
+      "misfallback_pct": 0.0,
+      "mlp_leak_pct": 0.0,
+      "max_misrouted_run_frames": 0.0
+    },
+    {
+      "scenario": "Gyro Bias",
+      "frames": 13056.0,
+      "dropout_frames": 0.0,
+      "episode_count": 0.0,
+      "fully_guarded_episodes": 0.0,
+      "mean_episode_len_frames": 0.0,
+      "frame_recall_pct": 0.0,
+      "episode_recall_pct": 0.0,
+      "misfallback_pct": 0.0,
+      "mlp_leak_pct": 0.0,
+      "max_misrouted_run_frames": 0.0
+    },
+    {
+      "scenario": "GPS Dropout",
+      "frames": 13056.0,
+      "dropout_frames": 1996.0,
+      "episode_count": 328.0,
+      "fully_guarded_episodes": 328.0,
+      "mean_episode_len_frames": 6.085365853658536,
+      "frame_recall_pct": 100.0,
+      "episode_recall_pct": 100.0,
+      "misfallback_pct": 0.0,
+      "mlp_leak_pct": 0.0,
+      "max_misrouted_run_frames": 0.0
+    }
+  ]
+}

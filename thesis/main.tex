@@ -1,0 +1,144 @@
+% !TEX program = xelatex
+% 硕士论文：面向部分传感器退化的KISS-ICP与DA-OGF风险融合定位
+
+\documentclass[12pt,a4paper,oneside,openany,fontset=none]{ctexbook}
+
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{../outputs/figures/}{./figures/}}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{hidelinks,colorlinks=false,pdfborder={0 0 0}}
+\usepackage{cite}
+\usepackage{multirow}
+\usepackage{bm}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Hiragino Sans GB}
+\setCJKmonofont{Hiragino Sans GB}
+\raggedbottom
+\emergencystretch=2em
+
+\title{面向部分传感器退化的KISS-ICP与DA-OGF风险融合定位}
+\newcommand{\entitle}{KISS-ICP and DA-OGF for Risk-Aware Localization under Partial Sensor Degradation}
+\author{}
+\date{\today}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SE}[1]{\mathrm{SE}(#1)}
+\newcommand{\SO}[1]{\mathrm{SO}(#1)}
+\newcommand{\se}[1]{\mathfrak{se}(#1)}
+\newcommand{\so}[1]{\mathfrak{so}(#1)}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\Log}{\mathrm{Log}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+
+{\Huge\bfseries 面向部分传感器退化的\par KISS-ICP与DA-OGF风险融合定位\par}
+\vspace{0.5cm}
+{\Large KISS-ICP and DA-OGF for Risk-Aware Localization\par under Partial Sensor Degradation\par}
+
+\vspace{4cm}
+
+\begin{tabular}{rl}
+\toprule
+{\bfseries 作者：} & 廖声灿 \\
+{\bfseries 导师：} &  \\
+{\bfseries 专业：} & 导航工程 \\
+{\bfseries 学院：} & 测绘学院 \\
+\toprule
+\end{tabular}
+
+\vfill
+{\large \today}
+\end{titlepage}
+
+\chapter*{摘要}
+\addcontentsline{toc}{chapter}{摘要}
+
+城市道路定位系统通常同时依赖LiDAR几何约束、OXTS/GNSS-IMU组合导航先验和学习型融合模型。
+在开阔道路、长直结构、重复几何、雨雾点云稀疏、高动态转弯、速度中断或训练场景迁移时，
+这些分支可能以不同方式退化。若系统只追求干净数据上的平均误差，而不能判断当前帧应信任
+哪个分支，则学习型融合在分布外场景中可能比解析规则或滤波方法更差。
+
+本文围绕``部分传感器退化场景下，系统能否检测退化并自适应分配OXTS/IMU与LiDAR权重''
+这一问题展开。与早期稿件不同，本文将KISS-ICP作为统一点云运动估计前端，不再把弱点云
+前端作为主线方法；KISS-ICP输出的LiDAR位姿增量与OXTS/IMU导航先验共同输入DA-OGF
+（Degradation-Aware OOD-Guarded Fusion）融合头。DA-OGF将帧级风险划分为分布内正常帧、
+已知导航退化帧、LiDAR几何退化帧、持续gyro bias风险帧、高动态IMU风险帧和未知分布外帧：
+分布内帧使用学习型融合权重，GPS/OXTS速度中断交给退化增强MLP，LiDAR几何退化时降低几何
+权重，持续旋转创新触发轻量gyro-bias state和旋转/平移分离权重，高动态或未知OOD且
+KISS-ICP质量可靠时回退到几何分支，否则采用解析/EKF或低学习权重的保守回退。
+
+实验采用KITTI odometry 00、05、06、07四段道路记录的500帧短段协议，并按道路角色而非
+编号组织分析：长距离城市环线、城市转弯/交叉口、场景迁移压力路段和低速城市短路段。
+在相同传感器条件下，KISS-DAOGF四段平均ATE为0.49m，优于KISS-ICP LiDAR分支的0.64m
+和OXTS/IMU先验的1.03m；在场景迁移压力路段上，KISS-DAOGF将KISS-ICP LiDAR的1.72m
+降至0.45m。退化实验显示，KISS-DAOGF在速度噪声、GPS/OXTS dropout和角速度零偏下
+保持稳定，但长序列一致性仍需要显式状态估计和KISS-ICP原生质量指标。本文的核心价值不是替代FAST-LIO、LIO-SAM等完整工程级LIO系统，而是在强LiDAR
+前端之上增加可解释的风险路由和可信回退机制。
+
+\vspace{1cm}
+\noindent{\bfseries 关键词：}多传感器融合；KISS-ICP；DA-OGF；分布外检测；传感器退化；鲁棒定位
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Urban localization systems often rely on LiDAR geometry, OXTS/GNSS-IMU navigation priors,
+and learned fusion models. These branches may degrade in different ways under open roads,
+repetitive geometry, sparse rain/fog point clouds, high-dynamic turns, velocity dropout,
+or scene shift. A system that only optimizes clean-data average error may therefore make
+unsafe branch-selection decisions when a sensor or the learned model becomes unreliable.
+
+This thesis studies whether a localization system can detect partial sensor degradation
+and adaptively allocate trust between OXTS/IMU and LiDAR. The thesis uses KISS-ICP as the
+unified point-cloud motion-estimation frontend, rather than treating a weak point-cloud
+frontend as the main method. KISS-ICP LiDAR increments and OXTS/IMU navigation increments
+are fused by DA-OGF (Degradation-Aware OOD-Guarded Fusion). DA-OGF separates in-distribution
+frames, known navigation degradation, LiDAR geometric degradation, persistent gyro-bias risk,
+high-dynamic IMU-risk frames, and unknown out-of-distribution
+frames. In-distribution frames use learned fusion weights; GPS/OXTS velocity dropout is handled
+by a degradation-augmented MLP; LiDAR-degraded frames reduce geometry trust; persistent rotational
+innovation activates a lightweight gyro-bias state and split translation/rotation fusion weights;
+and high-dynamic or unknown OOD frames fall back to the KISS geometry branch when it is reliable,
+otherwise to conservative analytical or low-learning-weight fallback branches.
+
+Experiments use the first 500 frames of KITTI odometry records 00, 05, 06, and 07, described
+by road roles instead of record numbers: long urban loop, turning/intersection driving,
+scene-shift stress, and low-speed urban driving. Under the same sensor conditions, KISS-DAOGF
+achieves a four-record mean ATE of 0.49m, improving over the KISS-ICP LiDAR branch (0.64m)
+and the OXTS/IMU prior (1.03m). On the scene-shift stress record, KISS-DAOGF reduces the
+KISS-ICP LiDAR ATE from 1.72m to 0.45m. Degradation experiments show stable behavior under
+velocity noise, GPS/OXTS dropout, and gyro bias, while long-sequence consistency still
+motivates explicit state modeling and native KISS-ICP quality diagnostics. The contribution is therefore not to replace full LIO systems
+such as FAST-LIO or LIO-SAM, but to add interpretable risk routing and trustworthy fallback
+on top of a strong LiDAR frontend.
+
+\vspace{1cm}
+\noindent{\bfseries Keywords:} Multi-sensor fusion; KISS-ICP; DA-OGF; out-of-distribution detection; sensor degradation; robust localization
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}

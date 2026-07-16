@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{GPS/OXTS速度中断退化实验。ATE(Sim3)单位为米，MLP使用clean LOO权重。}
+\label{tab:degrad_gps_dropout}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Level} & \multicolumn{3}{c}{\textbf{Seq 00}} & \multicolumn{3}{c}{\textbf{Seq 05}} & \multicolumn{3}{c}{\textbf{Seq 06}} & \multicolumn{3}{c}{\textbf{Seq 07}} \\
+ & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} \\
+\midrule
+  Clean & 1.397 & 1.750 & 1.433 & 1.360 & 1.612 & 1.425 & 2.117 & 2.589 & 2.245 & 1.912 & 1.912 & 1.836 \\
+  30s/5s & 12.425 & 12.065 & 10.723 & 10.319 & 10.080 & 10.178 & 13.091 & 13.708 & 9.957 & 5.628 & 5.805 & 5.331 \\
+  30s/10s & 27.935 & 27.084 & 23.075 & 24.630 & 24.108 & 24.377 & 38.814 & 39.094 & 26.474 & 19.594 & 19.183 & 18.780 \\
+  30s/20s & 34.627 & 34.523 & 25.780 & 34.920 & 34.895 & 34.882 & 73.405 & 73.439 & 41.407 & 37.675 & 37.655 & 36.975 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

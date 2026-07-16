@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Sensor decomposition results on KITTI sequences 05 and 07.
+IMU dead-reckoning alone achieves the best performance, while
+scan-to-scan ICP without fusion is unreliable. The analytical
+fusion quality heuristic correctly identifies poor ICP quality,
+producing results nearly identical to IMU-only.}
+\label{tab:sensor_decomp}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Seq} & \textbf{Method} & \textbf{ATE (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r}} & \textbf{Scale} & \textbf{Time (s)} \\
+\midrule
+  05 & IMU-LiDAR Fusion (ours) & 3.40 & 2.05 & 1.33 & 0.996 & 38 \\
+  05 & ICP (no fusion) & 8.69 & 5.19 & 3.47 & 0.940 & 31 \\
+  05 & IMU Only & 3.30 & 1.96 & 1.29 & 0.998 & 1 \\
+\midrule
+  07 & IMU-LiDAR Fusion (ours) & 1.40 & 1.86 & 1.40 & 1.006 & 28 \\
+  07 & ICP (no fusion) & 22.55 & 12.49 & 7.64 & 1.069 & 601 \\
+  07 & IMU Only & 1.26 & 1.89 & 1.40 & 1.004 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

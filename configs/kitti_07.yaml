@@ -1,0 +1,23 @@
+# KITTI odometry sequence config. Set `MSLOC_DATA_ROOT` to the folder
+# that contains `07/`, `ground truth/`, etc. Default points to `../dataset`.
+#
+# For new records, copy a matching `_imu_lidar` config and update `sequence.id`,
+# `raw_data.sync_dir`, and output paths.
+
+data_root: "../dataset"  # interpreted relative to this YAML file if not absolute
+
+sequence:
+  id: "07"
+  dir: "07"
+  calib: "07/calib.txt"
+  times: "07/times.txt"
+  image_left_glob: "07/image_2/*.png"
+  image_right_glob: "07/image_3/*.png"
+
+ground_truth: "ground truth/07.txt"
+
+raw_data:
+  sync_dir: "07 raw data/2011_09_30_drive_0027_sync"
+
+output:
+  pred_txt: "outputs/kitti_07_baseline.txt"

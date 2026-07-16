@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP (LiDAR-only scan-to-map) vs. our methods on the 500-frame prefix. ATE(Sim3) in metres with Umeyama alignment.}
+\label{tab:kiss_icp_short}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Seq 00} & \textbf{Seq 01} & \textbf{Seq 02} & \textbf{Seq 04} & \textbf{Seq 05} & \textbf{Seq 06} & \textbf{Seq 07} \\
+\midrule
+  IMU Only & 1.01 & -- & -- & -- & 0.79 & 1.44 & 0.86 \\
+  ICP Only & 1.74 & -- & -- & -- & 1.37 & 2.31 & 2.04 \\
+  Analytical & 0.96 & -- & -- & -- & 0.71 & 1.11 & 1.12 \\
+  SE(3)-EKF & 0.99 & -- & -- & -- & 0.77 & 1.46 & 0.86 \\
+\addlinespace
+  KISS-ICP & 0.45 & 2.63 & 0.41 & 0.20 & 0.22 & 1.72 & 0.16 \\
+  MLP (LOO) & 0.82 & -- & -- & -- & 0.61 & 2.27 & 0.80 \\
+\bottomrule
+\end{tabular}
+\end{table}

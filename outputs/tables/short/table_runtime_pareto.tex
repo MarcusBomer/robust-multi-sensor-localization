@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{短段协议下的精度--效率Pareto分析。ATE为四条序列平均Sim(3) ATE；运行时间为本地每帧推理时间。}
+\label{tab:runtime_pareto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrlll@{}}
+\toprule
+\textbf{Method} & \textbf{Mean ATE} & \textbf{ms/frame} & \textbf{Hz} & \textbf{Pareto} & \textbf{Sensors} & \textbf{Map} & \textbf{Role} \\
+\midrule
+  IMU Only & 1.03 & 0.003 & $>1000$ & yes & OXTS & none & baseline \\
+  KISS-ICP & 0.64 & 11.10 & 90.1 & yes & LiDAR & local & scan-to-map \\
+  ICP Only & 1.86 & 46.37 & 21.6 & no & LiDAR+OXTS init & none & scan-to-scan \\
+  MLP (LOO) & 1.13 & 46.43 & 21.5 & no & LiDAR+OXTS & none & learned \\
+  MLP-OOD fallback & 0.91 & 46.43 & 21.5 & no & LiDAR+OXTS & none & learned+guard \\
+  Analytical & 0.98 & 46.43 & 21.5 & no & LiDAR+OXTS & none & rule fusion \\
+  EKF & 1.02 & 46.47 & 21.5 & no & LiDAR+OXTS & none & probabilistic \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

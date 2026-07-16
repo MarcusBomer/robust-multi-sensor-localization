@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Main results: LiDAR-IMU fusion with different strategies.
+All experiments use the first 500 frames of each KITTI sequence.
+OXTS provides GPS/IMU integrated navigation signals (velocity + angular rate in vehicle frame).
+MLP uses fixed 3-fold leave-one-out cross-validation (no oracle selection).
+ATE computed with Sim(3) Umeyama alignment.}
+\label{tab:main_results}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Seq 00} & \textbf{Seq 05} & \textbf{Seq 07} \\
+\midrule
+IMU Only & 1.01 & 0.79 & 0.86 \\
+ICP Only & 1.74 & 1.37 & 2.04 \\
+Analytical & 0.96 & 0.71 & 1.12 \\
+SE(3)-EKF & 0.99 & 0.77 & 0.86 \\
+MLP (in-domain) & 0.69 & 0.64 & 0.85 \\
+\addlinespace
+MLP (LOO cross) & 0.90 & 0.63 & 0.80 \\
+\bottomrule
+\end{tabular}
+\end{table}

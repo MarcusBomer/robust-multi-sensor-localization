@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Point-to-Point与Point-to-Plane ICP对比（Analytical + MLP cross，500帧）。}
+\label{tab:pt2plane}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method} & \multicolumn{2}{c}{\textbf{Seq 00}} & \multicolumn{2}{c}{\textbf{Seq 05}} & \multicolumn{2}{c}{\textbf{Seq 06}} & \multicolumn{2}{c}{\textbf{Seq 07}}\\
+& Pt-Point & Pt-Plane & Pt-Point & Pt-Plane & Pt-Point & Pt-Plane & Pt-Point & Pt-Plane \\
+\midrule
+  ICP Only & 1.74 & 1.67 & 1.37 & 1.42 & 2.31 & 2.46 & 2.04 & 1.65 \\
+  Analytical & 0.96 & 0.94 & 0.71 & 0.72 & 1.11 & 1.24 & 1.12 & 0.87 \\
+  EKF & 0.99 & 0.99 & 0.77 & 0.77 & 1.46 & 1.46 & 0.86 & 0.86 \\
+  MLP (cross) & 0.82 & 0.87 & 0.61 & 0.58 & 2.27 & 1.82 & 0.80 & 0.57 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

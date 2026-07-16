@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Risk-routing summary for DA-OGF. Dropout recall measures known navigation-dropout routing; protected rate measures frames routed away from the ordinary MLP branch.}
+\label{tab:risk_route_summary}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Dropout recall \%} & \textbf{Dropout misfallback \%} & \textbf{Non-dropout protected \%} & \textbf{Protected \%} \\
+\midrule
+  Clean & 0.0 & 0.0 & 31.7 & 31.7 \\
+  Velocity Noise & 0.0 & 0.0 & 31.8 & 31.8 \\
+  Gyro Bias & 0.0 & 0.0 & 68.7 & 68.7 \\
+  GPS Dropout & 100.0 & 0.0 & 22.6 & 19.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

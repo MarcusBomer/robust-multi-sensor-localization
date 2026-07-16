@@ -1,0 +1,17 @@
+data_root: "../dataset"
+
+sequence:
+  id: "00"
+  dir: "00"
+  calib: "00/calib.txt"
+  times: "00/times.txt"
+  image_left_glob: "00/image_2/*.png"
+  image_right_glob: "00/image_3/*.png"
+
+ground_truth: "ground truth/00.txt"
+
+raw_data:
+  sync_dir: "00 raw data/2011_10_03_drive_0027_sync"
+
+output:
+  pred_txt: "outputs/kitti_00_baseline.txt"

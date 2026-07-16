@@ -1,0 +1,12 @@
+{
+  "seq": "07",
+  "imu_ate": 1.0624233625162738,
+  "fusion_ate": 2.6090411694266926,
+  "icp_ate": 5.1614081430286,
+  "pct_fusion_better": 19.164396003633062,
+  "mean_speed": 6.049570074479343,
+  "max_speed": 11.52909343499992,
+  "mean_curvature": 0.03493765313300129,
+  "fusion_benefit_low_speed": -1.362561660614851,
+  "fusion_benefit_high_speed": -0.8597384626745442
+}

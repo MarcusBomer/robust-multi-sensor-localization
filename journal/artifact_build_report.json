@@ -1,0 +1,16 @@
+{
+  "builder": "journal/build_manuscript_artifacts.py",
+  "pdf_build_mode": "pandoc_xelatex",
+  "external_tools_required": [
+    "pandoc",
+    "xelatex"
+  ],
+  "outputs": [
+    "journal/daogf_npts_manuscript.pdf",
+    "journal/daogf_npts_manuscript.docx",
+    "journal/reproducibility_supplement.docx",
+    "journal/cover_letter.docx"
+  ],
+  "docx_errors": [],
+  "visual_qa": "not_run_soffice_missing"
+}

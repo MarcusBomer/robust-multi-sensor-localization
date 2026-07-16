@@ -1,0 +1,34 @@
+{
+  "protocol": "short",
+  "description": "Example manifest for importing independently run FAST-LIO2/LIO-SAM trajectories. Pose files must be generated outside this repository under the same KITTI sequence prefix.",
+  "baselines": [
+    {
+      "method": "FAST-LIO2",
+      "pose_format": "kitti",
+      "notes": "Replace these paths with FAST-LIO2 exported KITTI-format camera-frame poses.",
+      "sequences": {
+        "00": "outputs/external_baselines/fast_lio2/00.txt",
+        "01": "outputs/external_baselines/fast_lio2/01.txt",
+        "02": "outputs/external_baselines/fast_lio2/02.txt",
+        "04": "outputs/external_baselines/fast_lio2/04.txt",
+        "05": "outputs/external_baselines/fast_lio2/05.txt",
+        "06": "outputs/external_baselines/fast_lio2/06.txt",
+        "07": "outputs/external_baselines/fast_lio2/07.txt"
+      }
+    },
+    {
+      "method": "LIO-SAM",
+      "pose_format": "kitti",
+      "notes": "Replace these paths with LIO-SAM exported KITTI-format camera-frame poses.",
+      "sequences": {
+        "00": "outputs/external_baselines/lio_sam/00.txt",
+        "01": "outputs/external_baselines/lio_sam/01.txt",
+        "02": "outputs/external_baselines/lio_sam/02.txt",
+        "04": "outputs/external_baselines/lio_sam/04.txt",
+        "05": "outputs/external_baselines/lio_sam/05.txt",
+        "06": "outputs/external_baselines/lio_sam/06.txt",
+        "07": "outputs/external_baselines/lio_sam/07.txt"
+      }
+    }
+  ]
+}

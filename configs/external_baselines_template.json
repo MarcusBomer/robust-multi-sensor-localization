@@ -1,0 +1,28 @@
+{
+  "protocol": "short",
+  "metric": "ATE(Sim3)/m",
+  "alignment": "Umeyama Sim(3), same evaluated frame range as KISS-DAOGF",
+  "baselines": [
+    {
+      "method": "FAST-LIO2",
+      "status": "pending",
+      "mean_ate_sim3": null,
+      "worst_ate_sim3": null,
+      "notes": "Run on the same KITTI/Hilti sequence prefix and export poses before filling this row."
+    },
+    {
+      "method": "LIO-SAM",
+      "status": "pending",
+      "mean_ate_sim3": null,
+      "worst_ate_sim3": null,
+      "notes": "Run on the same KITTI/Hilti sequence prefix and export poses before filling this row."
+    },
+    {
+      "method": "Robust factor graph / adaptive KF",
+      "status": "pending",
+      "mean_ate_sim3": null,
+      "worst_ate_sim3": null,
+      "notes": "Use the same degradation grid and report failure-rate metrics."
+    }
+  ]
+}

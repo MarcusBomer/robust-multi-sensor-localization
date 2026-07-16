@@ -1,0 +1,135 @@
+[
+  {
+    "record_id": "00",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/00 raw data/2011_10_03_drive_0027_sync",
+    "scene_profile": {
+      "record_id": "00",
+      "road_context": "Urban long-loop driving record",
+      "degradation_role": "Long urban route for drift and cross-area generalization",
+      "journal_description": "A long urban loop used to evaluate accumulated drift, repeated-place exposure, and whether learned fusion remains stable over a larger city route."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.0773327188749261,
+      "mean_vel_accuracy_mps": 0.0201651543376051,
+      "mean_numsats": 6.5,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "01",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/01 raw data/2011_10_03_drive_0042_sync",
+    "scene_profile": {
+      "record_id": "01",
+      "road_context": "Highway sparse-structure driving record",
+      "degradation_role": "High-speed and sparse-geometry stress for LiDAR/navigation trust allocation",
+      "journal_description": "A highway record with long forward motion and comparatively sparse near-field structure, used to test whether the fusion head avoids overfitting to dense urban geometry."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.1156969715234636,
+      "mean_vel_accuracy_mps": 0.0215768502042138,
+      "mean_numsats": 11.8,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "02",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/02 raw data/2011_10_03_drive_0034_sync",
+    "scene_profile": {
+      "record_id": "02",
+      "road_context": "Long urban/suburban driving record",
+      "degradation_role": "Long-route generalization and accumulated drift stress",
+      "journal_description": "A long mixed urban/suburban route used to expand the training and test distribution beyond the original four-record protocol, with particular emphasis on long-prefix consistency."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.2399089632376076,
+      "mean_vel_accuracy_mps": 0.0387498970418585,
+      "mean_numsats": 8.5,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "04",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/04 raw data/2011_09_30_drive_0016_sync",
+    "scene_profile": {
+      "record_id": "04",
+      "road_context": "Short low-speed urban driving record",
+      "degradation_role": "Short-sequence sanity check with limited sample count",
+      "journal_description": "A short urban sequence with fewer than 500 ground-truth frames, used as a compact sanity check rather than a full 500-frame route."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.10973869091827,
+      "mean_vel_accuracy_mps": 0.0235966508689654,
+      "mean_numsats": 7.8,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "05",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/05 raw data/2011_09_30_drive_0018_sync",
+    "scene_profile": {
+      "record_id": "05",
+      "road_context": "Urban road with turns and intersections",
+      "degradation_role": "Motion-pattern variation and local geometry change",
+      "journal_description": "An urban route with frequent turning and intersection-like motion, used to test whether the fusion head adapts when LiDAR geometry and vehicle motion change together."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.051069524888672904,
+      "mean_vel_accuracy_mps": 0.0157933787872287,
+      "mean_numsats": 8.7,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "06",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/06 raw data/2011_09_30_drive_0020_sync",
+    "scene_profile": {
+      "record_id": "06",
+      "road_context": "Urban distribution-shift stress record",
+      "degradation_role": "Scene OOD and learned-fusion failure diagnosis",
+      "journal_description": "A short urban route that exposes the strongest learned-fusion failure in the current leave-one-record protocol, and is therefore used as the main OOD stress case."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.0173632326901011,
+      "mean_vel_accuracy_mps": 0.012154357969516,
+      "mean_numsats": 10.0,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  },
+  {
+    "record_id": "07",
+    "raw_sync_dir": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/dataset/07 raw data/2011_09_30_drive_0027_sync",
+    "scene_profile": {
+      "record_id": "07",
+      "road_context": "Urban short low-speed record",
+      "degradation_role": "Low-speed local consistency and dense-structure check",
+      "journal_description": "A shorter urban route used to evaluate local consistency under lower speed and compact scene structure."
+    },
+    "oxts_quality": {
+      "frame_count": 10,
+      "mean_pos_accuracy_m": 0.035795191729928996,
+      "mean_vel_accuracy_mps": 0.0167841124132738,
+      "mean_numsats": 8.2,
+      "poor_pos_accuracy_pct": 0.0,
+      "low_satellite_pct": 0.0,
+      "navigation_quality_label": "nominal"
+    }
+  }
+]

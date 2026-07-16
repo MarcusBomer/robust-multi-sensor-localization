@@ -1,0 +1,485 @@
+{
+  "description": "Seed-stability evaluation for KISS-ICP + DA-OGF.",
+  "protocol": "short",
+  "seeds": [
+    7,
+    42,
+    123
+  ],
+  "epochs": 800,
+  "per_seed": {
+    "7": {
+      "00": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.4035780844098868,
+          "ate_se3": 0.47841623368703845,
+          "rpe_t": 3.495124646424119,
+          "rpe_r": 1.3672872375470397,
+          "sim3_scale": 0.9967990338731801
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.39597246205230646,
+          "ate_se3": 0.4665886203378377,
+          "rpe_t": 3.442661412878779,
+          "rpe_r": 1.35597501798067,
+          "sim3_scale": 0.9969246951160775
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6201821351726908,
+          "ate_se3": 0.695164420741309,
+          "rpe_t": 1.7223259168249738,
+          "rpe_r": 1.1923573058150272,
+          "sim3_scale": 0.9960899297309833,
+          "fallback_rate": 0.3046092184368738,
+          "route_counts": {
+            "gyro_bias_guard": 142,
+            "clean_mlp": 347,
+            "geometry_guard": 10
+          },
+          "mean_gyro_bias_score": 0.019514600855474778,
+          "max_gyro_bias_score": 0.2579131643547108,
+          "mean_gyro_bias_state_rad_s": 0.024102718313136106,
+          "max_gyro_bias_state_rad_s": 0.2579131643547108
+        }
+      },
+      "05": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.31188497063136095,
+          "ate_se3": 0.48751148924673016,
+          "rpe_t": 1.5447735176885384,
+          "rpe_r": 1.029781457698289,
+          "sim3_scale": 0.9955372775393765
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.3287752092603379,
+          "ate_se3": 0.4341472305956275,
+          "rpe_t": 1.4006944897242786,
+          "rpe_r": 1.0862385873979294,
+          "sim3_scale": 0.9966193617426424
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.608495673805105,
+          "ate_se3": 0.8615570005540139,
+          "rpe_t": 1.9914992122420487,
+          "rpe_r": 1.2663495860984355,
+          "sim3_scale": 0.9927557003110206,
+          "fallback_rate": 0.14428857715430862,
+          "route_counts": {
+            "gyro_bias_guard": 49,
+            "clean_mlp": 427,
+            "geometry_guard": 23
+          },
+          "mean_gyro_bias_score": 0.007477800539116485,
+          "max_gyro_bias_score": 0.02976819631084731,
+          "mean_gyro_bias_state_rad_s": 0.00882324547585875,
+          "max_gyro_bias_state_rad_s": 0.026146390677957848
+        }
+      },
+      "06": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.7450750710203383,
+          "ate_se3": 0.7592696104004172,
+          "rpe_t": 1.5529381911854145,
+          "rpe_r": 0.9950973303626288,
+          "sim3_scale": 0.9982772436064545
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 1.1797655099220095,
+          "ate_se3": 1.1808327112910708,
+          "rpe_t": 1.6644692943581993,
+          "rpe_r": 0.9784996250107098,
+          "sim3_scale": 0.9994075651904527
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6843537834189422,
+          "ate_se3": 0.7236831430461746,
+          "rpe_t": 1.6299258028086392,
+          "rpe_r": 1.1072574304566476,
+          "sim3_scale": 0.9972286209135116,
+          "fallback_rate": 0.33867735470941884,
+          "route_counts": {
+            "gyro_bias_guard": 84,
+            "clean_mlp": 330,
+            "geometry_guard": 83,
+            "analytical_fallback": 2
+          },
+          "mean_gyro_bias_score": 0.007163380822717903,
+          "max_gyro_bias_score": 0.07417105287540714,
+          "mean_gyro_bias_state_rad_s": 0.016945326447036915,
+          "max_gyro_bias_state_rad_s": 0.07417105287540714
+        }
+      },
+      "07": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.45843273888670394,
+          "ate_se3": 0.5713922267020983,
+          "rpe_t": 1.5438956598922713,
+          "rpe_r": 1.58693840099593,
+          "sim3_scale": 0.9951033948247586
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.32369475224411454,
+          "ate_se3": 0.37968745702447193,
+          "rpe_t": 1.1882957033337094,
+          "rpe_r": 1.5137114808426961,
+          "sim3_scale": 0.9971450480640862
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.22812570205817378,
+          "ate_se3": 0.4199598050097323,
+          "rpe_t": 1.0932651269959475,
+          "rpe_r": 1.226622986076097,
+          "sim3_scale": 0.9949388162527514,
+          "fallback_rate": 0.2985971943887776,
+          "route_counts": {
+            "clean_mlp": 350,
+            "geometry_guard": 45,
+            "gyro_bias_guard": 104
+          },
+          "mean_gyro_bias_score": 0.010929816625969974,
+          "max_gyro_bias_score": 0.03428772835145186,
+          "mean_gyro_bias_state_rad_s": 0.012475690127764623,
+          "max_gyro_bias_state_rad_s": 0.029369473610954853
+        }
+      }
+    },
+    "42": {
+      "00": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.43061887556821277,
+          "ate_se3": 0.43633524945041585,
+          "rpe_t": 4.132427968771004,
+          "rpe_r": 1.6852455363299292,
+          "sim3_scale": 0.9991208636813188
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.44762793372917464,
+          "ate_se3": 0.4554928060880357,
+          "rpe_t": 3.2933050828184114,
+          "rpe_r": 1.542250989391049,
+          "sim3_scale": 1.0010545248274578
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6354273735356896,
+          "ate_se3": 0.6542859752115713,
+          "rpe_t": 1.8021574875260502,
+          "rpe_r": 1.296920696468747,
+          "sim3_scale": 0.9980544481703576,
+          "fallback_rate": 0.3046092184368738,
+          "route_counts": {
+            "gyro_bias_guard": 142,
+            "clean_mlp": 347,
+            "geometry_guard": 10
+          },
+          "mean_gyro_bias_score": 0.019514600855474778,
+          "max_gyro_bias_score": 0.2579131643547108,
+          "mean_gyro_bias_state_rad_s": 0.024102718313136106,
+          "max_gyro_bias_state_rad_s": 0.2579131643547108
+        }
+      },
+      "05": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.366106337494432,
+          "ate_se3": 0.4603266125674054,
+          "rpe_t": 1.3795199738656079,
+          "rpe_r": 1.088694731633871,
+          "sim3_scale": 0.9966726699405445
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.3416684299727894,
+          "ate_se3": 0.35970368283138576,
+          "rpe_t": 1.203208386538399,
+          "rpe_r": 1.1230479844033712,
+          "sim3_scale": 0.9986562508892218
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6250717696927668,
+          "ate_se3": 0.7860800152458849,
+          "rpe_t": 1.8731851513027724,
+          "rpe_r": 1.2570352677818795,
+          "sim3_scale": 0.9943295621999062,
+          "fallback_rate": 0.14428857715430862,
+          "route_counts": {
+            "gyro_bias_guard": 49,
+            "clean_mlp": 427,
+            "geometry_guard": 23
+          },
+          "mean_gyro_bias_score": 0.007477800539116485,
+          "max_gyro_bias_score": 0.02976819631084731,
+          "mean_gyro_bias_state_rad_s": 0.00882324547585875,
+          "max_gyro_bias_state_rad_s": 0.026146390677957848
+        }
+      },
+      "06": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 1.0537427160965258,
+          "ate_se3": 1.0577574803703398,
+          "rpe_t": 1.6103474080720457,
+          "rpe_r": 1.0310049683689646,
+          "sim3_scale": 0.9989138025262783
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 1.2051411967755539,
+          "ate_se3": 1.205273499932567,
+          "rpe_t": 1.6488006308112002,
+          "rpe_r": 0.9842618268523482,
+          "sim3_scale": 0.99978913478456
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.45290344303241453,
+          "ate_se3": 0.4899505285914899,
+          "rpe_t": 1.5356380628743473,
+          "rpe_r": 0.9456485002231488,
+          "sim3_scale": 0.9977977352618215,
+          "fallback_rate": 0.33867735470941884,
+          "route_counts": {
+            "gyro_bias_guard": 84,
+            "clean_mlp": 330,
+            "geometry_guard": 83,
+            "analytical_fallback": 2
+          },
+          "mean_gyro_bias_score": 0.007163380822717903,
+          "max_gyro_bias_score": 0.07417105287540714,
+          "mean_gyro_bias_state_rad_s": 0.016945326447036915,
+          "max_gyro_bias_state_rad_s": 0.07417105287540714
+        }
+      },
+      "07": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.4990988016146556,
+          "ate_se3": 0.5930717309153283,
+          "rpe_t": 1.6182923129748836,
+          "rpe_r": 1.6034082706826769,
+          "sim3_scale": 0.9953992409493672
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.3219794281786626,
+          "ate_se3": 0.32578486769322634,
+          "rpe_t": 1.1287051134543133,
+          "rpe_r": 1.5295398547630648,
+          "sim3_scale": 0.9992842210112407
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.2333739476764311,
+          "ate_se3": 0.3989665142326786,
+          "rpe_t": 1.0789841025547255,
+          "rpe_r": 1.2277609388684916,
+          "sim3_scale": 0.9953532434716821,
+          "fallback_rate": 0.2985971943887776,
+          "route_counts": {
+            "clean_mlp": 350,
+            "geometry_guard": 45,
+            "gyro_bias_guard": 104
+          },
+          "mean_gyro_bias_score": 0.010929816625969974,
+          "max_gyro_bias_score": 0.03428772835145186,
+          "mean_gyro_bias_state_rad_s": 0.012475690127764623,
+          "max_gyro_bias_state_rad_s": 0.029369473610954853
+        }
+      }
+    },
+    "123": {
+      "00": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.396039458711794,
+          "ate_se3": 0.4630198818165526,
+          "rpe_t": 3.587059834793133,
+          "rpe_r": 1.391619399630802,
+          "sim3_scale": 0.9970107364066624
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.4199251521904098,
+          "ate_se3": 0.461697084433779,
+          "rpe_t": 3.574040025183192,
+          "rpe_r": 1.4368376310646367,
+          "sim3_scale": 0.9976071107436965
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.613122260611449,
+          "ate_se3": 0.6815621229530409,
+          "rpe_t": 1.7333995156407205,
+          "rpe_r": 1.187193248204758,
+          "sim3_scale": 0.996293108036215,
+          "fallback_rate": 0.3046092184368738,
+          "route_counts": {
+            "gyro_bias_guard": 142,
+            "clean_mlp": 347,
+            "geometry_guard": 10
+          },
+          "mean_gyro_bias_score": 0.019514600855474778,
+          "max_gyro_bias_score": 0.2579131643547108,
+          "mean_gyro_bias_state_rad_s": 0.024102718313136106,
+          "max_gyro_bias_state_rad_s": 0.2579131643547108
+        }
+      },
+      "05": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.3089565329340608,
+          "ate_se3": 0.46887168548399816,
+          "rpe_t": 1.5345445596739713,
+          "rpe_r": 1.0346994777104987,
+          "sim3_scale": 0.9957983083396011
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.3234129694321197,
+          "ate_se3": 0.4275850382878561,
+          "rpe_t": 1.4515193473749672,
+          "rpe_r": 1.0623719847115052,
+          "sim3_scale": 0.9966648865024952
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6099632212377017,
+          "ate_se3": 0.8503343173970664,
+          "rpe_t": 1.99260802206303,
+          "rpe_r": 1.2655746127561875,
+          "sim3_scale": 0.9929616797607532,
+          "fallback_rate": 0.14428857715430862,
+          "route_counts": {
+            "gyro_bias_guard": 49,
+            "clean_mlp": 427,
+            "geometry_guard": 23
+          },
+          "mean_gyro_bias_score": 0.007477800539116485,
+          "max_gyro_bias_score": 0.02976819631084731,
+          "mean_gyro_bias_state_rad_s": 0.00882324547585875,
+          "max_gyro_bias_state_rad_s": 0.026146390677957848
+        }
+      },
+      "06": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.7273045021729374,
+          "ate_se3": 0.7401064702831319,
+          "rpe_t": 1.5453809328519248,
+          "rpe_r": 0.987256196668298,
+          "sim3_scale": 0.9983839699647366
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.8538698672516359,
+          "ate_se3": 0.8580035650472586,
+          "rpe_t": 1.5677817623191743,
+          "rpe_r": 0.9910944574030831,
+          "sim3_scale": 0.9990075295447144
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.6729283749589838,
+          "ate_se3": 0.7100171158521715,
+          "rpe_t": 1.6268424054399315,
+          "rpe_r": 1.1042116709693373,
+          "sim3_scale": 0.9973325343581444,
+          "fallback_rate": 0.33867735470941884,
+          "route_counts": {
+            "gyro_bias_guard": 84,
+            "clean_mlp": 330,
+            "geometry_guard": 83,
+            "analytical_fallback": 2
+          },
+          "mean_gyro_bias_score": 0.007163380822717903,
+          "max_gyro_bias_score": 0.07417105287540714,
+          "mean_gyro_bias_state_rad_s": 0.016945326447036915,
+          "max_gyro_bias_state_rad_s": 0.07417105287540714
+        }
+      },
+      "07": {
+        "KISS-DAOGF/Clean MLP": {
+          "ate_sim3": 0.4761534972058697,
+          "ate_se3": 0.5815863809262205,
+          "rpe_t": 1.59733862500362,
+          "rpe_r": 1.5962757242773202,
+          "sim3_scale": 0.9952051540255393
+        },
+        "KISS-DAOGF/Robust MLP": {
+          "ate_sim3": 0.34160124649192186,
+          "ate_se3": 0.39732467011793526,
+          "rpe_t": 1.199068978897195,
+          "rpe_r": 1.4997410737319206,
+          "sim3_scale": 0.9970810316292381
+        },
+        "KISS-DAOGF": {
+          "ate_sim3": 0.2317742776230001,
+          "ate_se3": 0.413644108230715,
+          "rpe_t": 1.0879636927537237,
+          "rpe_r": 1.2256808764583464,
+          "sim3_scale": 0.9950814581066261,
+          "fallback_rate": 0.2985971943887776,
+          "route_counts": {
+            "clean_mlp": 350,
+            "geometry_guard": 45,
+            "gyro_bias_guard": 104
+          },
+          "mean_gyro_bias_score": 0.010929816625969974,
+          "max_gyro_bias_score": 0.03428772835145186,
+          "mean_gyro_bias_state_rad_s": 0.012475690127764623,
+          "max_gyro_bias_state_rad_s": 0.029369473610954853
+        }
+      }
+    }
+  },
+  "summary": {
+    "KISS-DAOGF/Clean MLP": {
+      "00": {
+        "mean": 0.4100788062299645,
+        "std": 0.01818319431972887
+      },
+      "05": {
+        "mean": 0.3289826136866179,
+        "std": 0.03218341325676767
+      },
+      "06": {
+        "mean": 0.8420407630966006,
+        "std": 0.1835544495709025
+      },
+      "07": {
+        "mean": 0.4778950125690764,
+        "std": 0.020388889652667167
+      },
+      "overall": {
+        "mean": 0.5147492988955649,
+        "std": 0.22007809147700222
+      }
+    },
+    "KISS-DAOGF/Robust MLP": {
+      "00": {
+        "mean": 0.421175182657297,
+        "std": 0.025850413355806172
+      },
+      "05": {
+        "mean": 0.331285536221749,
+        "std": 0.009383057389671962
+      },
+      "06": {
+        "mean": 1.0795921913163997,
+        "std": 0.19589259061210298
+      },
+      "07": {
+        "mean": 0.32909180897156637,
+        "std": 0.010867387196062294
+      },
+      "overall": {
+        "mean": 0.5402861797917531,
+        "std": 0.3382393975422329
+      }
+    },
+    "KISS-DAOGF": {
+      "00": {
+        "mean": 0.6229105897732765,
+        "std": 0.011400125614280452
+      },
+      "05": {
+        "mean": 0.6145102215785245,
+        "std": 0.00917595487095599
+      },
+      "06": {
+        "mean": 0.6033952004701135,
+        "std": 0.1304548265957785
+      },
+      "07": {
+        "mean": 0.23109130911920164,
+        "std": 0.002689954460632148
+      },
+      "overall": {
+        "mean": 0.517976830235279,
+        "std": 0.18197599404661122
+      }
+    }
+  }
+}

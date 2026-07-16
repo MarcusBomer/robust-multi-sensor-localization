@@ -1,0 +1,267 @@
+% !TEX root = ../main.tex
+
+\chapter{实验与分析}
+
+\section{实验设置}
+
+主实验采用KITTI odometry 00、05、06、07四段记录的500帧短段协议。学习模型使用固定
+leave-one-record-out划分：每次使用三段道路记录训练，在剩余一段上测试。所有使用点云的
+主线结果均采用KISS-ICP作为LiDAR前端，区别只在于融合头如何分配OXTS/IMU与KISS-ICP的
+信任权重。
+
+评价指标为Sim(3)对齐后的ATE。本文报告以下方法：
+\begin{itemize}
+\item OXTS/IMU Only：只使用导航先验；
+\item KISS-ICP LiDAR：只使用KISS-ICP LiDAR增量；
+\item KISS-DAOGF/Analytical：在KISS增量和导航先验之间使用解析权重；
+\item KISS-DAOGF/EKF：使用SE(3)-EKF融合；
+\item KISS-DAOGF/Clean MLP与Robust MLP：分别使用干净样本和退化增强样本训练；
+\item KISS-DAOGF/OOD-Guarded MLP：使用Mahalanobis OOD检测保护Robust MLP；
+\item KISS-DAOGF：完整退化感知风险路由。
+\end{itemize}
+
+\section{KISS-ICP + DA-OGF主结果}
+
+表\ref{tab:kiss_daogf_main_thesis}给出主线结果。KISS-DAOGF的四段平均ATE为0.49m，
+优于KISS-ICP LiDAR的0.64m和OXTS/IMU Only的1.03m。更重要的是，在场景迁移压力路段，
+单独KISS-ICP LiDAR为1.72m，而KISS-DAOGF为0.45m，说明风险路由可以在KISS前端已经较强
+的条件下继续利用导航先验、学习分支、gyro-bias state和旋转/平移分离权重改善困难场景。
+
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP + DA-OGF主线结果（ATE(Sim3)/m）}
+\label{tab:kiss_daogf_main_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+方法 & 长距离城市环线 & 转弯/交叉口 & 场景迁移压力 & 低速城市 & 平均 \\
+\midrule
+OXTS/IMU Only & 1.01 & 0.79 & 1.44 & 0.86 & 1.03 \\
+KISS-ICP LiDAR & 0.45 & 0.22 & 1.72 & 0.16 & 0.64 \\
+KISS-DAOGF/Analytical & 0.56 & 0.42 & 1.26 & 0.44 & 0.67 \\
+KISS-DAOGF/EKF & 1.00 & 0.76 & 1.46 & 0.85 & 1.02 \\
+KISS-DAOGF/Clean MLP & 0.48 & 0.36 & 1.12 & 0.51 & 0.62 \\
+KISS-DAOGF/Robust MLP & 0.46 & 0.36 & 1.38 & 0.30 & 0.63 \\
+KISS-DAOGF/OOD-Guarded MLP & 0.45 & 0.36 & 2.17 & 0.33 & 0.83 \\
+KISS-DAOGF & 0.64 & 0.64 & 0.45 & 0.24 & 0.49 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+表中也显示Clean MLP在部分干净短段上误差较低。这并不否定DA-OGF的价值，因为裸MLP缺少
+可解释的退化/OOD分支选择；当测试条件变化时，它不能说明为何使用学习分支。KISS-DAOGF
+的目标不是逐段都取得最低误差，而是在退化/OOD条件下给出每帧的风险类别和回退依据。
+
+由于Sim(3)对齐可能掩盖尺度漂移，表\ref{tab:kiss_daogf_metric_summary_thesis}进一步报告
+短段协议下的ATE(SE3)、KITTI RPE和平移尺度。KISS-DAOGF的ATE(SE3)为0.59m，低于
+KISS-ICP LiDAR的0.75m；其平移漂移RPE为1.59\%，也低于KISS-ICP LiDAR的1.77\%。各方法
+的Sim(3)尺度接近1，说明主结果并非依赖异常尺度校正得到。
+
+\begin{table}[htbp]
+\centering
+\caption{短段协议下的平均定位指标}
+\label{tab:kiss_daogf_metric_summary_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+方法 & ATE(Sim3) & ATE(SE3) & RPE$_t$/\% & RPE$_r$/(deg/100m) & Scale \\
+\midrule
+OXTS/IMU Only & 1.03 & 1.10 & 3.98 & 2.24 & 0.997 \\
+KISS-ICP LiDAR & 0.64 & 0.75 & 1.77 & 1.01 & 0.997 \\
+KISS-DAOGF/Analytical & 0.67 & 0.73 & 2.69 & 1.50 & 0.997 \\
+KISS-DAOGF/EKF & 1.02 & 1.09 & 3.90 & 2.23 & 0.997 \\
+KISS-DAOGF/Clean MLP & 0.62 & 0.66 & 2.27 & 1.38 & 0.998 \\
+KISS-DAOGF/Robust MLP & 0.63 & 0.63 & 1.81 & 1.31 & 1.000 \\
+KISS-DAOGF/OOD-Guarded MLP & 0.83 & 0.83 & 2.22 & 1.45 & 0.999 \\
+KISS-DAOGF & 0.49 & 0.59 & 1.59 & 1.19 & 0.996 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+为检验短段结论能否扩展到更长轨迹，表\ref{tab:kiss_daogf_full_thesis}给出full protocol
+结果。该表显示，KISS-DAOGF在场景迁移压力路段上仍优于KISS-ICP LiDAR，但四段平均ATE为
+2.82m，略高于KISS-ICP LiDAR的2.76m。这一结果说明本文方法更适合作为退化/OOD条件下的
+风险保护层，而不是完整长时SLAM或LIO状态估计的替代品。
+
+\begin{table}[htbp]
+\centering
+\caption{full protocol下的KISS-ICP + DA-OGF干净数据结果（ATE(Sim3)/m）}
+\label{tab:kiss_daogf_full_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+方法 & 长距离城市环线 & 转弯/交叉口 & 场景迁移压力 & 低速城市 & 平均 \\
+\midrule
+OXTS/IMU Only & 6.21 & 5.12 & 3.08 & 1.06 & 3.87 \\
+KISS-ICP LiDAR & 2.41 & 3.21 & 4.80 & 0.62 & 2.76 \\
+KISS-DAOGF/Analytical & 3.73 & 3.91 & 3.08 & 0.63 & 2.84 \\
+KISS-DAOGF/EKF & 6.14 & 5.45 & 3.32 & 1.10 & 4.00 \\
+KISS-DAOGF/Clean MLP & 5.17 & 3.46 & 4.05 & 1.04 & 3.43 \\
+KISS-DAOGF/Robust MLP & 7.43 & 3.56 & 4.38 & 0.82 & 4.05 \\
+KISS-DAOGF/OOD-Guarded MLP & 5.49 & 3.59 & 3.82 & 0.92 & 3.46 \\
+KISS-DAOGF & 2.58 & 5.42 & 2.50 & 0.78 & 2.82 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{路由行为分析}
+
+在干净测试条件下，完整KISS-DAOGF的路由统计如表\ref{tab:route_counts}所示。场景迁移
+压力记录触发几何回退的帧数最多，说明其特征分布和运动模式对模型形成了更大迁移压力；
+这与表\ref{tab:kiss_daogf_main_thesis}中的困难场景表现一致。
+
+\begin{table}[htbp]
+\centering
+\caption{KISS-DAOGF在干净条件下的路由统计}
+\label{tab:route_counts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+道路角色 & Clean MLP & Geometry Guard & Gyro-bias Guard & Analytical Fallback \\
+\midrule
+长距离城市环线 & 347 & 10 & 142 & 0 \\
+转弯/交叉口 & 427 & 23 & 49 & 0 \\
+场景迁移压力 & 330 & 83 & 84 & 2 \\
+低速城市 & 350 & 45 & 104 & 0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+这些统计说明DA-OGF并不是固定地偏向某个传感器，而是根据样本风险选择分支。场景迁移压力
+路段中，若只使用OOD-Guarded MLP，ATE会达到2.17m；完整DA-OGF通过将高风险帧转向KISS
+几何分支、gyro-bias state或分离权重融合，将误差降至0.45m。
+
+\section{退化实验}
+
+表\ref{tab:kiss_daogf_degradation_thesis}给出三类OXTS/IMU退化下的四段道路平均ATE。
+本表只退化导航先验，不改变LiDAR点云，因此KISS-ICP LiDAR的平均ATE保持0.64m，可作为
+同传感器LiDAR锚点。
+
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP + DA-OGF退化实验（四段平均ATE(Sim3)/m）}
+\label{tab:kiss_daogf_degradation_thesis}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+退化类型 & 强度 & KISS-ICP LiDAR & Robust MLP & KISS-DAOGF \\
+\midrule
+Velocity Noise & Clean & 0.64 & 0.63 & 0.49 \\
+Velocity Noise & $\sigma=0.01$ m/s & 0.64 & 0.62 & 0.49 \\
+Velocity Noise & $\sigma=0.05$ m/s & 0.64 & 0.61 & 0.49 \\
+Velocity Noise & $\sigma=0.10$ m/s & 0.64 & 0.63 & 0.50 \\
+Gyro Bias & Clean & 0.64 & 0.63 & 0.49 \\
+Gyro Bias & b=0.01 rad/s & 0.64 & 2.05 & 0.51 \\
+Gyro Bias & b=0.05 rad/s & 0.64 & 7.77 & 0.64 \\
+Gyro Bias & b=0.10 rad/s & 0.64 & 15.04 & 0.64 \\
+GPS Dropout & Clean & 0.64 & 0.63 & 0.49 \\
+GPS Dropout & 30s/5s & 0.64 & 0.55 & 0.54 \\
+GPS Dropout & 30s/10s & 0.64 & 0.44 & 0.47 \\
+GPS Dropout & 30s/20s & 0.64 & 0.51 & 0.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+速度噪声下，KISS-DAOGF稳定在0.49--0.50m左右，说明轻微导航噪声不会触发灾难性误路由。
+GPS/OXTS dropout下，Robust MLP和KISS-DAOGF都能利用已知退化增强样本保持稳定；在
+30s/5s dropout下，KISS-DAOGF为0.54m，优于单独KISS-ICP LiDAR的0.64m。
+
+角速度零偏实验显示gyro-bias state和旋转/平移分离权重是必要的。b=0.01 rad/s时，
+KISS-DAOGF为0.51m；b=0.05 rad/s和b=0.10 rad/s时，Robust MLP分别退化到7.77m和15.04m，
+而KISS-DAOGF平均ATE保持在0.64m。
+
+为了覆盖LiDAR退化主题，表\ref{tab:kiss_lidar_degradation_thesis}进一步在点云输入
+KISS-ICP之前施加可控退化。随机点丢失和0.05m径向噪声下，KISS-ICP本身较稳定，
+KISS-DAOGF仍保持0.49--0.53m；平面化退化下，KISS-ICP由0.64m增至1.03m，KISS-DAOGF
+为0.91m，说明风险融合可以部分缓解几何退化，但不能替代更强的几何退化检测和建图约束。
+
+\begin{table}[htbp]
+\centering
+\caption{可控LiDAR退化实验（四段平均ATE(Sim3)/m）}
+\label{tab:kiss_lidar_degradation_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+LiDAR条件 & KISS-ICP & Clean MLP & Robust MLP & KISS-DAOGF & DA protected/\% \\
+\midrule
+Clean & 0.64 & 0.62 & 0.63 & 0.49 & 27.2 \\
+Dropout 30\% & 0.64 & 0.63 & 0.63 & 0.49 & 26.9 \\
+Dropout 60\% & 0.63 & 0.65 & 0.67 & 0.53 & 27.1 \\
+Range noise 0.05m & 0.63 & 0.61 & 0.63 & 0.49 & 27.5 \\
+Planar z 0.02m & 1.03 & 0.83 & 0.84 & 0.91 & 33.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{退化检测质量}
+
+除了最终轨迹误差，本文还把路由输出视为多类别退化检测结果。表\ref{tab:detection_f1_thesis}
+给出precision、recall和F1。GPS/OXTS dropout的F1为100.0\%，说明已知速度中断不会被误交给
+普通OOD回退；gyro bias的F1为64.5\%，说明旋转创新和轻量bias state能识别多数持续旋转风险。
+velocity noise的F1为0.0\%，并不表示定位失败，而是因为当前路由将小幅速度噪声视为可由
+分布内融合吸收的扰动，不把它作为需要切换分支的显式类别。
+
+\begin{table}[htbp]
+\centering
+\caption{DA-OGF退化检测precision、recall和F1}
+\label{tab:detection_f1_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+类别 & 支持帧数 & Precision/\% & Recall/\% & F1/\% \\
+\midrule
+clean & 12952 & 62.4 & 71.6 & 66.7 \\
+velocity\_noise & 5988 & 0.0 & 0.0 & 0.0 \\
+gyro\_bias & 5988 & 55.7 & 76.5 & 64.5 \\
+navigation\_dropout & 1020 & 100.0 & 100.0 & 100.0 \\
+unknown\_ood & 0 & 0.0 & 0.0 & 0.0 \\
+navigation\_dynamic & 0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+表\ref{tab:detection_confusion_thesis}给出混淆矩阵。clean和velocity noise中部分帧被判为
+gyro bias、unknown OOD或navigation dynamic，反映了短窗旋转创新和高动态阈值偏保守；
+这类保守误报在短段中可提升风险保护，但在长序列中需要更细粒度阈值标定。
+
+\begin{table}[htbp]
+\centering
+\caption{DA-OGF退化检测混淆矩阵}
+\label{tab:detection_confusion_thesis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+真值/预测 & clean & velocity & gyro & dropout & OOD & dynamic \\
+\midrule
+clean & 9280 & 0 & 2513 & 0 & 585 & 574 \\
+velocity & 4352 & 0 & 1137 & 0 & 253 & 246 \\
+gyro & 1251 & 0 & 4583 & 0 & 76 & 78 \\
+dropout & 0 & 0 & 0 & 1020 & 0 & 0 \\
+OOD & 0 & 0 & 0 & 0 & 0 & 0 \\
+dynamic & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{为什么使用本文方法}
+
+相对于单独KISS-ICP，本文方法的价值在于利用导航先验和学习分支补偿部分场景中的LiDAR风险；
+相对于单独MLP，本文方法的价值在于检测何时不该相信学习模型；相对于解析或EKF，本文方法的
+价值在于将已知可学习退化交给Robust MLP，而不是把所有异常统一降权。
+
+因此，KISS-DAOGF不是为了替代FAST-LIO、LIO-SAM等完整系统，而是在强LiDAR前端之上提供一层
+轻量风险保护。它适合回答工程系统中常见的问题：当LiDAR、OXTS/IMU或MLP之一出现退化时，
+系统应如何解释风险并选择更可信的分支。
+
+\section{本章小结}
+
+本章验证了KISS-ICP + DA-OGF主线。结果显示，KISS-DAOGF在500帧短段四段平均ATE和场景
+迁移压力路段上优于单独KISS-ICP LiDAR分支，但在长距离城市环线和转弯/交叉口短段上
+并不占优；它在速度噪声、GPS/OXTS dropout和gyro bias下保持稳定，并在可控LiDAR平面化
+退化中表现出部分缓解能力，同时暴露出长序列一致性边界。下一章将总结全文并给出后续工作。

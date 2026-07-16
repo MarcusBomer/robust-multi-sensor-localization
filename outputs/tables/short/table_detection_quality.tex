@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption[DA-OGF门控检测质量]{固定LOO协议下DA-OGF门控检测质量。已知中断召回率表示GPS/OXTS速度中断帧进入鲁棒分支的比例。}
+\label{tab:detection_quality}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Frames} & \textbf{Known-dropout recall \%} & \textbf{Fallback on known dropout \%} & \textbf{False fallback \%} & \textbf{Overall fallback \%} \\
+\midrule
+  Velocity Noise & 7984 & 0.0 & 0.0 & 16.7 & 16.7 \\
+  Gyro Bias & 7984 & 0.0 & 0.0 & 19.7 & 19.7 \\
+  GPS Dropout & 7984 & 100.0 & 0.0 & 15.1 & 10.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

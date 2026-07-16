@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{预处理消融结果（Point-to-Point ICP + Analytical，500帧）。}
+\label{tab:preprocess_ablation}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Configuration} & \multicolumn{2}{c}{\textbf{Seq 00}}  & \multicolumn{2}{c}{\textbf{Seq 05}}  & \multicolumn{2}{c}{\textbf{Seq 06}}  & \multicolumn{2}{c}{\textbf{Seq 07}} \\
+& ATE & $\Delta$\% & ATE & $\Delta$\% & ATE & $\Delta$\% & ATE & $\Delta$\% \\
+\midrule
+  Full pipeline & 0.96 & +0.0 & 0.72 & +0.0 & 1.36 & +0.0 & 1.09 & +0.0 \\
+  - z\_clip & 0.94 & -1.4 & 0.70 & -2.8 & 1.13 & -16.6 & 1.11 & +1.5 \\
+  - voxel (random) & 1.60 & +67.3 & 0.71 & -2.1 & 2.85 & +109.9 & 1.25 & +14.5 \\
+  - outlier rej & 0.97 & +1.9 & 1.66 & +129.1 & 3.11 & +129.1 & 2.11 & +93.4 \\
+  - IMU init & 1.05 & +10.3 & 1.92 & +166.1 & 10.43 & +667.6 & 4.16 & +281.3 \\
+  Minimal (all off) & 1.41 & +47.1 & 2.94 & +306.4 & 5.72 & +321.1 & 2.78 & +154.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

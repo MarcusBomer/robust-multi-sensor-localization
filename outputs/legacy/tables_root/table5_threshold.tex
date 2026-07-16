@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Fusion threshold sensitivity analysis.
+All threshold combinations produce identical results because
+ICP RMSE is consistently above the high threshold,
+resulting in $\alpha \approx 0$ (IMU-only) across all settings.}
+\label{tab:threshold}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Seq} & \textbf{Low / High (m)} & \textbf{ATE (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r}} \\
+\midrule
+  05 & (0.05, 0.30) & 3.40 & 2.05 & 1.33 \\
+  05 & (0.05, 0.50) & 3.40 & 2.05 & 1.33 \\
+  05 & (0.10, 0.30) & 3.40 & 2.05 & 1.33 \\
+  05 & (0.10, 0.50) & 3.40 & 2.05 & 1.33 \\
+  05 & (0.10, 0.80) & 3.40 & 2.05 & 1.33 \\
+  05 & (0.20, 0.50) & 3.40 & 2.05 & 1.33 \\
+\midrule
+  07 & (0.05, 0.30) & 1.40 & 1.86 & 1.40 \\
+  07 & (0.05, 0.50) & 1.40 & 1.86 & 1.40 \\
+  07 & (0.10, 0.30) & 1.40 & 1.86 & 1.40 \\
+  07 & (0.10, 0.50) & 1.40 & 1.86 & 1.40 \\
+  07 & (0.10, 0.80) & 1.40 & 1.86 & 1.40 \\
+  07 & (0.20, 0.50) & 1.40 & 1.86 & 1.40 \\
+\bottomrule
+\end{tabular}
+\end{table}

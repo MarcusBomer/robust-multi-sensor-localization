@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Dropout episode guard summary for DA-OGF. Episodes are contiguous GPS/OXTS dropout intervals; a fully guarded episode routes every dropout frame to the known-dropout branch.}
+\label{tab:dropout_episode_guard}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Episodes} & \textbf{Dropout frames} & \textbf{Mean length} & \textbf{Frame recall \%} & \textbf{Episode recall \%} & \textbf{Misfallback \%} & \textbf{Max wrong-run} \\
+\midrule
+  GPS Dropout & 328 & 1996 & 6.1 & 100.0 & 100.0 & 0.0 & 0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

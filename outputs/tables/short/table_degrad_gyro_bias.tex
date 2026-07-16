@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{角速度零偏退化实验。ATE(Sim3)单位为米，MLP使用clean LOO权重。}
+\label{tab:degrad_gyro_bias}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Level} & \multicolumn{3}{c}{\textbf{Seq 00}} & \multicolumn{3}{c}{\textbf{Seq 05}} & \multicolumn{3}{c}{\textbf{Seq 06}} & \multicolumn{3}{c}{\textbf{Seq 07}} \\
+ & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP} \\
+\midrule
+  Clean & 1.397 & 1.750 & 1.433 & 1.360 & 1.612 & 1.425 & 2.117 & 2.589 & 2.245 & 1.912 & 1.912 & 1.836 \\
+  b=0.01 rad/s & 3.805 & 6.318 & 3.086 & 3.647 & 6.112 & 2.724 & 7.571 & 11.492 & 4.277 & 4.473 & 7.062 & 3.483 \\
+  b=0.05 rad/s & 17.023 & 32.404 & 14.214 & 14.841 & 23.798 & 12.031 & 30.614 & 53.329 & 19.417 & 17.895 & 27.663 & 15.594 \\
+  b=0.10 rad/s & 32.972 & 44.482 & 31.520 & 24.053 & 31.776 & 22.242 & 53.858 & 60.905 & 45.456 & 27.973 & 25.147 & 25.680 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

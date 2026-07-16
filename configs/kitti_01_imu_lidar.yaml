@@ -1,0 +1,33 @@
+# Sequence 01 with LiDAR-OXTS/IMU-style baselines.
+
+data_root: "../dataset"
+
+sequence:
+  id: "01"
+  dir: "01"
+  calib: "01/calib.txt"
+  times: "01/times.txt"
+  image_left_glob: "01/image_2/*.png"
+  image_right_glob: "01/image_3/*.png"
+
+ground_truth: "ground truth/01.txt"
+
+raw_data:
+  sync_dir: "01 raw data/2011_10_03_drive_0042_sync"
+
+imu_lidar:
+  max_points_per_cloud: 1024
+  voxel_size_m: 0.5
+  icp_iterations: 4
+  outlier_std: 3.0
+  z_clip_m: 3.0
+  seed: 0
+  mlp_hidden: 16
+  forward_torch: false
+  max_frames: 1101
+  analytical_rmse_low: 0.3
+  analytical_rmse_high: 1.5
+  fusion_max_alpha: 0.5
+
+output:
+  pred_txt: "outputs/kitti_01_imu_lidar.txt"

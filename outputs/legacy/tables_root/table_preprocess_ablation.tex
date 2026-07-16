@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Preprocessing ablation (Point-to-Point ICP + Analytical fusion, 500 frames).
+OXTS signals used are GPS/IMU integrated navigation (velocity + angular rate).}
+\label{tab:preprocess_ablation}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Configuration} & \multicolumn{2}{c}{\textbf{Seq 00}} & \multicolumn{2}{c}{\textbf{Seq 05}} & \multicolumn{2}{c}{\textbf{Seq 07}} \\
+& ATE & $\Delta$\%% & ATE & $\Delta$\%% & ATE & $\Delta$\%% \\
+\midrule
+  Full pipeline & 0.96 & +0.0 & 0.72 & +0.0 & 1.09 & +0.0 \\
+  - z_clip & 0.93 & -2.4 & 0.71 & -1.1 & 1.10 & +0.9 \\
+  - voxel (random) & 1.34 & +39.8 & 0.56 & -23.1 & 1.10 & +0.4 \\
+  - outlier rej & 0.97 & +1.5 & 1.67 & +130.6 & 2.11 & +93.0 \\
+  - IMU init & 1.07 & +12.2 & 1.93 & +167.0 & 4.17 & +281.9 \\
+  Minimal (all off) & 1.64 & +71.4 & 3.26 & +351.7 & 2.42 & +121.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

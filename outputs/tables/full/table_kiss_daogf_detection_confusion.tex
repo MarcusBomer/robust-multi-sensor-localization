@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{DA-OGF degradation-detection confusion matrix. Rows are controlled truth labels and columns are routed degradation labels.}
+\label{tab:kiss_daogf_detection_confusion}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Truth / Pred.} & \textbf{clean} & \textbf{velocity_noise} & \textbf{gyro_bias} & \textbf{navigation_dropout} & \textbf{unknown_ood} & \textbf{navigation_dynamic} \\
+\midrule
+  clean & 4901 & 0 & 956 & 1 & 135 & 205 \\
+  velocity_noise & 0 & 0 & 0 & 0 & 0 & 0 \\
+  gyro_bias & 0 & 0 & 0 & 0 & 0 & 0 \\
+  navigation_dropout & 0 & 0 & 0 & 0 & 0 & 0 \\
+  unknown_ood & 0 & 0 & 0 & 0 & 0 & 0 \\
+  navigation_dynamic & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

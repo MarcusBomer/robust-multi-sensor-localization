@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Primary KISS-ICP + DA-OGF evaluation over KITTI records. Road-scene roles are defined in the text; the LiDAR frontend is KISS-ICP for all rows that use point clouds. ATE(Sim3) in metres.}
+\label{tab:kiss_daogf_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{00} & \textbf{01} & \textbf{02} & \textbf{04} & \textbf{05} & \textbf{06} & \textbf{07} & \textbf{Mean} \\
+\midrule
+  OXTS/IMU Only & 1.01 & 1.59 & 1.60 & 0.20 & 0.79 & 1.44 & 0.86 & 1.07 \\
+  KISS-ICP LiDAR & 0.45 & 2.63 & 0.41 & 0.20 & 0.22 & 1.72 & 0.16 & 0.83 \\
+  KISS-DAOGF/Analytical & 0.56 & 1.65 & 0.92 & 0.14 & 0.42 & 1.27 & 0.46 & 0.77 \\
+  KISS-DAOGF/EKF & 1.00 & 1.49 & 1.46 & 0.21 & 0.78 & 1.46 & 0.86 & 1.04 \\
+  KISS-DAOGF/Clean MLP & 0.44 & 2.62 & 0.48 & 0.17 & 0.30 & 1.17 & 0.32 & 0.79 \\
+  KISS-DAOGF/Robust MLP & 0.43 & 2.63 & 0.44 & 0.17 & 0.32 & 1.50 & 0.28 & 0.82 \\
+  KISS-DAOGF/OOD-Guarded MLP & 0.43 & 1.65 & 0.44 & 0.17 & 0.32 & 1.16 & 0.29 & 0.64 \\
+  KISS-DAOGF & 0.54 & 1.62 & 0.45 & 0.26 & 0.36 & 0.93 & 0.27 & 0.63 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

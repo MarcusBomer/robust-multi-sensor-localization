@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "sample_seq": "00",
+    "sample_frames": 30,
+    "icp_frontend_ms": 46.3675115175208,
+    "kiss_icp_ms": 11.101979166657353,
+    "machine": "macOS-26.5-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "rows": [
+    {
+      "method": "IMU Only",
+      "mean_ate": 1.0257848398615994,
+      "ms_per_frame": 0.00296893788203933,
+      "hz": 336820.7890267853,
+      "sensors": "OXTS",
+      "map_usage": "none",
+      "role": "baseline",
+      "pareto": true
+    },
+    {
+      "method": "KISS-ICP",
+      "mean_ate": 0.6393035333054796,
+      "ms_per_frame": 11.101979166657353,
+      "hz": 90.07402959314737,
+      "sensors": "LiDAR",
+      "map_usage": "local",
+      "role": "scan-to-map",
+      "pareto": true
+    },
+    {
+      "method": "ICP Only",
+      "mean_ate": 1.8636427453937219,
+      "ms_per_frame": 46.370475549570195,
+      "hz": 21.565446292026845,
+      "sensors": "LiDAR+OXTS init",
+      "map_usage": "none",
+      "role": "scan-to-scan",
+      "pareto": false
+    },
+    {
+      "method": "MLP (LOO)",
+      "mean_ate": 1.128040539470441,
+      "ms_per_frame": 46.4276897284408,
+      "hz": 21.538870571615313,
+      "sensors": "LiDAR+OXTS",
+      "map_usage": "none",
+      "role": "learned",
+      "pareto": false
+    },
+    {
+      "method": "MLP-OOD fallback",
+      "mean_ate": 0.9106424504580712,
+      "ms_per_frame": 46.430930522534794,
+      "hz": 21.53736719781353,
+      "sensors": "LiDAR+OXTS",
+      "map_usage": "none",
+      "role": "learned+guard",
+      "pareto": false
+    },
+    {
+      "method": "Analytical",
+      "mean_ate": 0.9760067265608674,
+      "ms_per_frame": 46.43262374196593,
+      "hz": 21.536581812761042,
+      "sensors": "LiDAR+OXTS",
+      "map_usage": "none",
+      "role": "rule fusion",
+      "pareto": false
+    },
+    {
+      "method": "EKF",
+      "mean_ate": 1.0197600663112896,
+      "ms_per_frame": 46.47459040478407,
+      "hz": 21.5171342294834,
+      "sensors": "LiDAR+OXTS",
+      "map_usage": "none",
+      "role": "probabilistic",
+      "pareto": false
+    }
+  ]
+}

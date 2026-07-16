@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{长轨迹协议下KISS-ICP与本文LiDAR-IMU方法对比。ATE(Sim3)单位为米。}
+\label{tab:kiss_icp_full}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Seq 00} & \textbf{Seq 05} & \textbf{Seq 06} & \textbf{Seq 07} \\
+\midrule
+  IMU Only & 6.21 & 5.12 & 3.08 & 1.06 \\
+  ICP Only & 6.50 & 3.69 & 2.77 & 4.97 \\
+  Analytical & 4.54 & 3.20 & 2.45 & 2.51 \\
+  SE(3)-EKF & 6.11 & 5.17 & 3.31 & 1.13 \\
+\addlinespace
+  KISS-ICP & 2.41 & 3.21 & 4.80 & 0.62 \\
+  MLP (LOO) & 3.72 & 4.08 & 6.06 & 3.99 \\
+  MLP-OOD fallback & 4.41 & 3.92 & 4.79 & 3.84 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table*}[htbp]
+\centering
+\caption{Multi-sensor joint fusion ablation on KITTI sequences (500 frames each).
+All methods operate in the IMU/vehicle frame with analytical fusion.
+``IMU+ICP'' is the existing 2-way fusion; ``IMU+ICP+VO'' adds stereo VO
+as a third correction source with quality-weighted blending (max VO weight 0.3).}
+\label{tab:multisensor}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{Seq 00} & \textbf{Seq 05} & \textbf{Seq 07} \\
+\midrule
+  IMU Only & 1.01 & 0.79 & 0.86 \\
+  ICP Only & 1.73 & 1.39 & 2.03 \\
+  VO Only & 9.45 & 11.73 & 2.68 \\
+\addlinespace
+  IMU+ICP & 0.95 & 0.70 & 1.12 \\
+  IMU+VO & 3.21 & 3.69 & 1.26 \\
+  ICP+VO & 4.58 & 5.40 & 1.80 \\
+\addlinespace
+  \textbf{IMU+ICP+VO} & 2.73 & 3.26 & 1.37 \\
+\bottomrule
+\end{tabular}
+\end{table*}

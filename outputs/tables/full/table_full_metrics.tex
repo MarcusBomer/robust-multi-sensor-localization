@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\caption{Long-protocol comprehensive metrics: ATE(Sim3), ATE(SE3 no-scale), and KITTI RPE.}
+\label{tab:long_full_metrics}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Seq} & \textbf{Method} & \textbf{ATE$_{\text{Sim3}}$ (m)} & \textbf{ATE$_{\text{SE3}}$ (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r} (°/100m)} \\
+\midrule
+  00 & IMU Only & 6.21 & 6.21 & 2.80 & 1.292 \\
+  00 & ICP Only & 6.50 & 6.81 & 2.31 & 0.843 \\
+  00 & Analytical & 4.54 & 4.64 & 1.97 & 0.884 \\
+  00 & EKF & 6.11 & 6.12 & 2.74 & 1.310 \\
+  00 & MLP (cross) & 3.72 & 4.11 & 2.05 & 0.990 \\
+  00 & MLP-OOD fallback & 4.41 & 4.84 & 2.08 & 0.922 \\
+\addlinespace
+  05 & IMU Only & 5.12 & 5.14 & 2.41 & 1.219 \\
+  05 & ICP Only & 3.69 & 3.89 & 1.85 & 0.775 \\
+  05 & Analytical & 3.20 & 3.22 & 1.70 & 0.876 \\
+  05 & EKF & 5.17 & 5.19 & 2.37 & 1.229 \\
+  05 & MLP (cross) & 4.08 & 4.15 & 2.07 & 0.990 \\
+  05 & MLP-OOD fallback & 3.92 & 3.98 & 2.04 & 0.975 \\
+\addlinespace
+  06 & IMU Only & 3.08 & 3.08 & 2.84 & 1.150 \\
+  06 & ICP Only & 2.77 & 3.00 & 2.00 & 0.743 \\
+  06 & Analytical & 2.45 & 2.53 & 2.20 & 0.871 \\
+  06 & EKF & 3.31 & 3.31 & 2.85 & 1.160 \\
+  06 & MLP (cross) & 6.06 & 6.10 & 3.00 & 1.182 \\
+  06 & MLP-OOD fallback & 4.79 & 4.94 & 2.72 & 1.047 \\
+\addlinespace
+  07 & IMU Only & 1.06 & 1.18 & 1.75 & 1.399 \\
+  07 & ICP Only & 4.97 & 5.02 & 3.08 & 1.477 \\
+  07 & Analytical & 2.51 & 2.55 & 1.90 & 1.270 \\
+  07 & EKF & 1.13 & 1.28 & 1.75 & 1.407 \\
+  07 & MLP (cross) & 3.99 & 4.01 & 2.74 & 1.675 \\
+  07 & MLP-OOD fallback & 3.84 & 3.85 & 2.63 & 1.624 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

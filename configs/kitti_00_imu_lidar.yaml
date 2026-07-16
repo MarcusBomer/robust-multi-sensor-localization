@@ -1,0 +1,28 @@
+# KITTI odometry sequence 00 config — LiDAR-IMU pipeline.
+data_root: "../dataset"
+
+sequence:
+  id: "00"
+  dir: "00"
+  calib: "00/calib.txt"
+  times: "00/times.txt"
+
+ground_truth: "ground truth/00.txt"
+
+raw_data:
+  sync_dir: "00 raw data/2011_10_03_drive_0027_sync"
+
+imu_lidar:
+  max_frames: 2000
+  seed: 0
+  max_points_per_cloud: 4096
+  voxel_size_m: 0.5
+  icp_iterations: 8
+  outlier_std: 3.0
+  analytical_rmse_low: 0.3
+  analytical_rmse_high: 1.5
+  fusion_max_alpha: 0.5
+  use_analytical_fusion: true
+
+output:
+  pred_txt: "outputs/kitti_00_pred.txt"

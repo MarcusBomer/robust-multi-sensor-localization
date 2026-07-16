@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Hilti 2021困难非道路场景外部验证。数值为300帧前缀上的ATE(SE3，无尺度对齐)；MLP/OOD模型仅由KITTI训练得到。}
+\label{tab:hilti_external}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Frames} & \textbf{Prior} & \textbf{ICP} & \textbf{Analytical} & \textbf{EKF} & \textbf{Robust MLP} & \textbf{DA-OGF} & \textbf{DA-OGF-Geo} \\
+\midrule
+  Hilti UZH Tracking Area Run2 & 300 & 0.57 & 0.38 & 0.65 & 0.57 & 0.49 & 0.65 (100\%) & 0.38 (100\%) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

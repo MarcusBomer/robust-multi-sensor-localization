@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{OOD-aware fallback fusion under fixed 4-fold leave-one-out. ATE(Sim3) is reported in metres; fallback rate is the percentage of frames where the Mahalanobis OOD detector selected Analytical fusion instead of MLP.}
+\label{tab:ood_fallback}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Test seq} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP (LOO)} & \textbf{OOD fallback} & \textbf{Fallback \%} \\
+\midrule
+  00 & 0.96 & 0.99 & 0.76 & 0.80 & 3.6 \\
+  05 & 0.71 & 0.77 & 0.62 & 0.62 & 1.4 \\
+  06 & 1.11 & 1.46 & 2.15 & 1.27 & 47.7 \\
+  07 & 1.12 & 0.86 & 0.83 & 0.91 & 14.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

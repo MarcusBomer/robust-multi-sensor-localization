@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Local datasets and external validation material are not redistributed.
+/dataset/
+*.bag
+*.pt
+
+# Keep compact result artifacts under outputs/, but exclude regenerable caches.
+/outputs/cache/
+/outputs/.mplconfig/
+/outputs/mlp_weights/
+
+# Local packaging scratch space.
+/tmp/
+**/tmp/
+
+# Internal workflow notes are not project deliverables.
+/docs/superpowers/
+
+# LaTeX build intermediates.
+*.aux
+*.bbl
+*.blg
+*.lof
+*.lot
+*.out
+*.toc
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.npy
+*.npz
+.DS_Store

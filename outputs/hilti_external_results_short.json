@@ -1,0 +1,62 @@
+{
+  "bag": "/Users/liaoshengcan/Desktop/Robust Multi-Sensor Localization/uzh_tracking_area_run2.bag",
+  "frames": 300,
+  "deltas": 299,
+  "max_points": 2048,
+  "icp_iterations": 6,
+  "prior_noise_std_m": 0.05,
+  "mean_icp_rmse": 0.3272747677797882,
+  "metrics": {
+    "Motion Prior": {
+      "ate_sim3": 0.5582883661986507,
+      "ate_se3": 0.5715799972391071,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 1.0338668041261896
+    },
+    "ICP Only": {
+      "ate_sim3": 0.32175577758455204,
+      "ate_se3": 0.38221989772683307,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 0.9480982864381574
+    },
+    "Analytical": {
+      "ate_sim3": 0.5553891072711266,
+      "ate_se3": 0.6451615876715414,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 1.0961837473762548
+    },
+    "EKF": {
+      "ate_sim3": 0.5586806463427262,
+      "ate_se3": 0.5728796371866063,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 1.0350712457114832
+    },
+    "KITTI Robust MLP": {
+      "ate_sim3": 0.48409346822938704,
+      "ate_se3": 0.49429804223557317,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 1.0273645463784484
+    },
+    "DA-OGF": {
+      "ate_sim3": 0.5553891072711266,
+      "ate_se3": 0.6451615876715414,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 1.0961837473762548,
+      "fallback_rate": 1.0
+    },
+    "DA-OGF-Geo": {
+      "ate_sim3": 0.32175577758455204,
+      "ate_se3": 0.38221989772683307,
+      "rpe_t": NaN,
+      "rpe_r": NaN,
+      "sim3_scale": 0.9480982864381574,
+      "fallback_rate": 1.0
+    }
+  }
+}

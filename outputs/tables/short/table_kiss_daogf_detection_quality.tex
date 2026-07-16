@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{KISS-DAOGF routing detection quality. Known-dropout recall measures whether GPS/OXTS velocity-dropout frames are routed to the robust branch; non-dropout protected measures non-dropout frames routed away from MLP.}
+\label{tab:kiss_daogf_detection_quality}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Frames} & \textbf{Dropout recall \%} & \textbf{Dropout misfallback \%} & \textbf{Non-dropout protected \%} & \textbf{Overall protected \%} \\
+\midrule
+  Clean & 3264 & 0.0 & 0.0 & 32.9 & 32.9 \\
+  Velocity Noise & 13056 & 0.0 & 0.0 & 32.9 & 32.9 \\
+  Gyro Bias & 13056 & 0.0 & 0.0 & 69.3 & 69.3 \\
+  GPS Dropout & 13056 & 100.0 & 0.0 & 22.7 & 19.2 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

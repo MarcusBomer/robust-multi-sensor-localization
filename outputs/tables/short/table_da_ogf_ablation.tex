@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption[DA-OGF component ablation]{固定LOO协议下的DA-OGF组件消融。数值为平均ATE(Sim3)，DA fallback为已应用速度中断bypass后的解析回退比例。}
+\label{tab:da_ogf_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Clean MLP} & \textbf{Clean+OOD} & \textbf{Robust MLP} & \textbf{Robust+OOD} & \textbf{DA-OGF} & \textbf{$\Delta_{\text{DA}}$ \%} & \textbf{DA fallback \%} \\
+\midrule
+  Clean & 1.73 & 1.61 & 1.74 & 1.61 & 1.61 & -6.9 & 16.4 \\
+  Velocity noise & 1.73 & 1.61 & 1.74 & 1.61 & 1.61 & -6.7 & 16.9 \\
+  Gyro bias & 16.64 & 17.39 & 16.84 & 17.47 & 17.47 & +5.0 & 20.8 \\
+  GPS/OXTS dropout & 22.33 & 27.68 & 4.38 & 27.68 & 4.41 & -80.2 & 7.9 \\
+  All degraded & 13.57 & 15.56 & 7.66 & 15.59 & 7.83 & -42.3 & 15.2 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

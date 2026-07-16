@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Multi-seed stability analysis (seeds 0, 42, 123).
+ICP-only exhibits extreme sensitivity to random seed
+($\sigma$ = 3.37--3.69 m ATE), while the analytical fusion
+method is robust ($\sigma$ < 0.06 m).}
+\label{tab:multi_seed}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Seq} & \textbf{Method} & \textbf{ATE\textsubscript{mean}} & \textbf{ATE\textsubscript{std}} & \textbf{RPE\textsubscript{t} mean} & \textbf{RPE\textsubscript{t} std} \\
+\midrule
+  05 & IMU-LiDAR Fusion (ours) & 3.36 & 0.05 & 2.02 & 0.03 \\
+  05 & ICP (no fusion) & 8.93 & 3.69 & 4.90 & 1.17 \\
+  07 & IMU-LiDAR Fusion (ours) & 1.36 & 0.03 & 1.85 & 0.01 \\
+  07 & ICP (no fusion) & 19.32 & 3.37 & 10.92 & 1.46 \\
+\bottomrule
+\end{tabular}
+\end{table}

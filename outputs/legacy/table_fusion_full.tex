@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Complete fusion method comparison including MLP cross-validation.
+Best cross-sequence MLP result shown per test sequence.}
+\label{tab:fusion_full}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Seq} & \textbf{IMU} & \textbf{ICP} & \textbf{Analytical} & \textbf{EKF} & \textbf{MLP (best CV)} \\
+\midrule
+  00 & 1.01 & 1.74 & 0.96 & 0.99 & 0.69 \\
+  05 & 0.79 & 1.37 & 0.71 & 0.77 & 0.63 \\
+  07 & 0.86 & 2.04 & 1.12 & 0.86 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}

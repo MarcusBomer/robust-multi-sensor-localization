@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{Comprehensive metrics: ATE(Sim3), ATE(SE3 no-scale), and KITTI RPE.
+All results use 500-frame prefix. MLP uses fixed LOO cross-validation.}
+\label{tab:full_metrics}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Seq} & \textbf{Method} & \textbf{ATE$_{\text{Sim3}}$ (m)} & \textbf{ATE$_{\text{SE3}}$ (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r} (°/100m)} \\
+\midrule
+  00 & IMU Only & 1.01 & 1.22 & 8.79 & 3.116 \\
+  00 & ICP Only & 1.74 & 1.87 & 2.76 & 1.640 \\
+  00 & Analytical & 0.96 & 1.18 & 5.26 & 1.921 \\
+  00 & EKF & 0.99 & 1.19 & 8.69 & 3.109 \\
+  00 & MLP (cross) & 0.90 & 1.02 & 4.93 & 2.275 \\
+\addlinespace
+  05 & IMU Only & 0.79 & 0.81 & 2.20 & 1.539 \\
+  05 & ICP Only & 1.37 & 2.42 & 2.67 & 1.485 \\
+  05 & Analytical & 0.71 & 1.30 & 1.99 & 1.397 \\
+  05 & EKF & 0.77 & 0.80 & 2.14 & 1.541 \\
+  05 & MLP (cross) & 0.63 & 1.08 & 2.06 & 1.759 \\
+\addlinespace
+  07 & IMU Only & 0.86 & 0.89 & 2.40 & 2.500 \\
+  07 & ICP Only & 2.04 & 2.06 & 2.62 & 1.870 \\
+  07 & Analytical & 1.12 & 1.13 & 1.93 & 1.839 \\
+  07 & EKF & 0.86 & 0.89 & 2.33 & 2.484 \\
+  07 & MLP (cross) & 0.80 & 0.84 & 1.70 & 2.244 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

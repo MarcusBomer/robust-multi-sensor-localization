@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP + DA-OGF degradation evaluation. Values are mean ATE(Sim3) over the configured road records.}
+\label{tab:kiss_daogf_degradation}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Degradation} & \textbf{Level} & \textbf{KISS-ICP LiDAR} & \textbf{Robust MLP} & \textbf{KISS-DAOGF} \\
+\midrule
+  Velocity Noise & Clean & 0.83 & 0.82 & 0.63 \\
+  Velocity Noise & $\sigma=0.01$ m/s & 0.83 & 0.82 & 0.63 \\
+  Velocity Noise & $\sigma=0.05$ m/s & 0.83 & 0.82 & 0.65 \\
+  Velocity Noise & $\sigma=0.10$ m/s & 0.83 & 0.83 & 0.64 \\
+  Gyro Bias & Clean & 0.83 & 0.82 & 0.63 \\
+  Gyro Bias & b=0.01 rad/s & 0.83 & 1.74 & 3.11 \\
+  Gyro Bias & b=0.05 rad/s & 0.83 & 5.87 & 2.97 \\
+  Gyro Bias & b=0.10 rad/s & 0.83 & 11.84 & 5.70 \\
+  GPS Dropout & Clean & 0.83 & 0.82 & 0.63 \\
+  GPS Dropout & 30s/5s & 0.83 & 0.75 & 1.40 \\
+  GPS Dropout & 30s/10s & 0.83 & 0.67 & 1.75 \\
+  GPS Dropout & 30s/20s & 0.83 & 0.71 & 2.12 \\
+\bottomrule
+\end{tabular}
+\end{table}

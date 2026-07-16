@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP + DA-OGF component ablation. All point-cloud branches use KISS-ICP; values are mean ATE(Sim3) in metres over the listed records and degradation levels.}
+\label{tab:kiss_daogf_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{KISS-ICP} & \textbf{Clean MLP} & \textbf{Robust MLP} & \textbf{OOD-guarded} & \textbf{DA-OGF} & \textbf{$\Delta_{\text{DA}}$ vs KISS \%} \\
+\midrule
+  Clean & 0.83 & 0.79 & 0.82 & 0.64 & 0.63 & -23.7 \\
+  Velocity Noise & 0.83 & 0.79 & 0.83 & 0.65 & 0.64 & -22.8 \\
+  Gyro Bias & 0.83 & 8.33 & 6.48 & 15.47 & 3.93 & +374.0 \\
+  GPS Dropout & 0.83 & 4.52 & 0.71 & 13.67 & 1.76 & +111.9 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

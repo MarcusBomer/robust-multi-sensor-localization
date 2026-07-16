@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Point-to-Point vs Point-to-Plane ICP (500-frame prefix, LOO MLP cross-validation).}
+\label{tab:pt2plane}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Method} & \multicolumn{2}{c}{\textbf{Seq 00}} & \multicolumn{2}{c}{\textbf{Seq 05}} & \multicolumn{2}{c}{\textbf{Seq 07}} \\
+& Pt-Point & Pt-Plane & Pt-Point & Pt-Plane & Pt-Point & Pt-Plane \\
+\midrule
+  ICP Only & 1.74 & 1.64 & 1.37 & 1.38 & 2.04 & 1.68 \\
+  Analytical & 0.96 & 0.93 & 0.71 & 0.71 & 1.12 & 0.87 \\
+  EKF & 0.99 & 0.99 & 0.77 & 0.77 & 0.86 & 0.86 \\
+  MLP (cross) & 0.90 & 0.76 & 0.63 & 0.63 & 0.80 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}

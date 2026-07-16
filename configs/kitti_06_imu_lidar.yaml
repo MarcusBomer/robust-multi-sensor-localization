@@ -1,0 +1,35 @@
+# Sequence 06 with LiDAR–IMU–style baselines (requires raw sync under raw_data.sync_dir).
+#
+# ``imu_lidar.max_frames`` caps runtime for quick demos; omit it to consume the full GT prefix.
+
+data_root: "../dataset"
+
+sequence:
+  id: "06"
+  dir: "06"
+  calib: "06/calib.txt"
+  times: "06/times.txt"
+  image_left_glob: "06/image_2/*.png"
+  image_right_glob: "06/image_3/*.png"
+
+ground_truth: "ground truth/06.txt"
+
+raw_data:
+  sync_dir: "06 raw data/2011_09_30_drive_0020_sync"
+
+imu_lidar:
+  max_points_per_cloud: 4096
+  voxel_size_m: 0.5
+  icp_iterations: 8
+  outlier_std: 3.0
+  z_clip_m: 3.0
+  seed: 0
+  mlp_hidden: 16
+  forward_torch: false
+  max_frames: 2000  # use all available frames (seq 06 has 1101)
+  analytical_rmse_low: 0.3
+  analytical_rmse_high: 1.5
+  fusion_max_alpha: 0.5
+
+output:
+  pred_txt: "outputs/kitti_06_imu_lidar.txt"

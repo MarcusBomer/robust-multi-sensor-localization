@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{DA-OGF route distribution under controlled LiDAR degradation. Values are frame percentages after KISS-ICP point-cloud degradation.}
+\label{tab:kiss_lidar_degradation_routes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{LiDAR condition} & \textbf{Clean MLP \%} & \textbf{Geometry guard \%} & \textbf{Gyro-bias guard \%} & \textbf{Navigation guard \%} & \textbf{Analytical \%} \\
+\midrule
+  Clean & 72.8 & 8.1 & 19.0 & 0.0 & 0.1 \\
+  Dropout 30\% & 73.1 & 7.9 & 18.9 & 0.0 & 0.1 \\
+  Dropout 60\% & 72.9 & 8.2 & 18.8 & 0.0 & 0.1 \\
+  Range noise 0.05 m & 72.5 & 8.4 & 19.0 & 0.0 & 0.1 \\
+  Planar z 0.02 m & 67.0 & 9.3 & 23.5 & 0.0 & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

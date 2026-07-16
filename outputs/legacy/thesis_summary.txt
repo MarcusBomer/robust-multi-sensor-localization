@@ -1,0 +1,36 @@
+======================================================================
+FINAL THESIS RESULTS — Post-Fix (3 Sequences)
+======================================================================
+
+Fixes applied:
+  1. LiDAR-IMU lever-arm extrinsics (T_imu_velo = [0.81, 0.32, 1.73] m)
+  2. Voxel-grid downsampling (0.5 m) replacing random subsampling
+  3. MAD-based outlier rejection (3-sigma) in ICP
+  4. IMU-ICP agreement term in fusion quality metric
+  5. Fusion alpha capped at 0.5 for stability
+
+--- LiDAR-IMU Odometry (ATE in metres) ---
+Seq 00 (2000 frames, 1483m):
+  IMU=6.21m  ICP=6.90m (was 37.6m, -82%)  Fusion=4.67m (was 6.35m, -27%)
+Seq 05 (1200 frames, 872m):
+  IMU=3.12m  ICP=2.78m (was 8.7m, -68%)  Fusion=1.62m (was 3.40m, -52%)
+Seq 07 (1101 frames, 695m):
+  IMU=1.06m  ICP=5.16m (was 22.6m, -77%)  Fusion=2.61m (was 1.40m, +86%)
+
+--- Stereo VO + YOLO Ablation (200 frames) ---
+Seq 00: No YOLO ATE=2.92m  RPE_t=9.25%  RPE_r=21.28
+       +YOLO ATE=5.06m (+73%)  RPE_t=18.37%  RPE_r=32.89
+Seq 05: No YOLO ATE=2.23m  RPE_t=19.59%  RPE_r=3.79
+       +YOLO ATE=2.08m (-7%)  RPE_t=13.42%  RPE_r=8.30
+Seq 07: No YOLO ATE=1.19m  RPE_t=17.77%  RPE_r=9.72
+       +YOLO ATE=3.48m (+193%)  RPE_t=38.12%  RPE_r=26.12
+
+Key Findings (Post-Fix):
+1. Lever-arm correction makes ICP viable: 68-82% ATE reduction across all seqs
+2. Voxel-grid downsampling + outlier rejection reduce ICP RMSE to ~0.25m
+3. Fusion with IMU-ICP agreement + max_alpha=0.5 outperforms both on seq 00, 05
+4. Seq 00: Fusion 4.67m (IMU 6.21m, ICP 6.90m) — 25% better than best single sensor
+5. Seq 05: Fusion 1.62m (IMU 3.12m, ICP 2.78m) — 42% better than best single sensor
+6. Seq 07: Fusion 2.61m between IMU (1.06m) and ICP (5.16m), IMU still dominant
+7. YOLO filtering remains sequence-dependent (helps seq05, hurts seq00/07)
+======================================================================

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{DA-OGF degradation-detection precision, recall, and F1. Labels are inferred from controlled degradation conditions and routed degradation classes.}
+\label{tab:kiss_daogf_detection_f1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Support} & \textbf{Precision \%} & \textbf{Recall \%} & \textbf{F1 \%} \\
+\midrule
+  clean & 20852 & 62.1 & 66.0 & 64.0 \\
+  velocity_noise & 9792 & 0.0 & 0.0 & 0.0 \\
+  gyro_bias & 9792 & 59.7 & 75.7 & 66.7 \\
+  navigation_dropout & 1996 & 100.0 & 100.0 & 100.0 \\
+  unknown_ood & 0 & 0.0 & 0.0 & 0.0 \\
+  navigation_dynamic & 0 & 0.0 & 0.0 & 0.0 \\
+  lidar_geometry_degraded & 0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

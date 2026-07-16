@@ -1,0 +1,35 @@
+{
+  "00": {
+    "IMU Only": 1.0135805413204435,
+    "Pt-Point ICP Only": 1.7422115691556075,
+    "Pt-Plane ICP Only": 1.6219785313065096,
+    "Analytical (Pt-Point)": 0.95376718032283,
+    "Analytical (Pt-Plane)": 0.9387934806236852,
+    "EKF (Pt-Point)": 0.9912899807539541,
+    "EKF (Pt-Plane)": 0.990235963761591,
+    "MLP (Pt-Point)": 0.6685016980314441,
+    "MLP (Pt-Plane)": 0.6801320183609321
+  },
+  "05": {
+    "IMU Only": 0.7880150680818186,
+    "Pt-Point ICP Only": 1.386165186583124,
+    "Pt-Plane ICP Only": 1.3837471078721084,
+    "Analytical (Pt-Point)": 0.7214495016146575,
+    "Analytical (Pt-Plane)": 0.7237542463725278,
+    "EKF (Pt-Point)": 0.7726305098162595,
+    "EKF (Pt-Plane)": 0.7704914040979904,
+    "MLP (Pt-Point)": 0.6047890594994677,
+    "MLP (Pt-Plane)": 0.5931236942371831
+  },
+  "07": {
+    "IMU Only": 0.8612396812761496,
+    "Pt-Point ICP Only": 2.0465733658800787,
+    "Pt-Plane ICP Only": 1.6918884417171878,
+    "Analytical (Pt-Point)": 1.097606870587733,
+    "Analytical (Pt-Plane)": 0.8739620069001521,
+    "EKF (Pt-Point)": 0.858761874346979,
+    "EKF (Pt-Plane)": 0.855041051456781,
+    "MLP (Pt-Point)": 0.7698268606071371,
+    "MLP (Pt-Plane)": 0.5740917894325231
+  }
+}

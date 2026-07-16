@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{ICP iteration ablation for analytical fusion.
+More ICP iterations slightly degrades ATE (3.34$\to$3.40 m
+on seq 05), as improved ICP alignment increases $\alpha$ and
+introduces ICP noise into the fused estimate.}
+\label{tab:iterations}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Seq} & \textbf{ICP Iters} & \textbf{ATE (m)} & \textbf{RPE\textsubscript{t} (\%)} & \textbf{RPE\textsubscript{r}} & \textbf{Time (s)} \\
+\midrule
+  05 & 2 & 3.34 & 2.00 & 1.31 & 18 \\
+  05 & 4 & 3.38 & 2.03 & 1.32 & 23 \\
+  05 & 8 & 3.40 & 2.05 & 1.33 & 30 \\
+  05 & 16 & 3.40 & 2.05 & 1.33 & 56 \\
+\midrule
+  07 & 2 & 1.34 & 1.86 & 1.40 & 13 \\
+  07 & 4 & 1.37 & 1.86 & 1.40 & 18 \\
+  07 & 8 & 1.40 & 1.86 & 1.40 & 28 \\
+  07 & 16 & 1.40 & 1.86 & 1.41 & 49 \\
+\bottomrule
+\end{tabular}
+\end{table}

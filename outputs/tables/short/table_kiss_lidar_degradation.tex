@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Controlled LiDAR degradation on the KISS-ICP mainline. Point clouds are degraded before KISS-ICP registration; values are mean ATE(Sim3) over the four road-role records.}
+\label{tab:kiss_lidar_degradation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{LiDAR condition} & \textbf{KISS-ICP} & \textbf{Clean MLP} & \textbf{Robust MLP} & \textbf{DA-OGF} & \textbf{DA fallback \%} \\
+\midrule
+  Clean & 0.64 & 0.62 & 0.63 & 0.49 & 27.2 \\
+  Dropout 30\% & 0.64 & 0.63 & 0.63 & 0.49 & 26.9 \\
+  Dropout 60\% & 0.63 & 0.65 & 0.67 & 0.53 & 27.1 \\
+  Range noise 0.05 m & 0.63 & 0.61 & 0.63 & 0.49 & 27.5 \\
+  Planar z 0.02 m & 1.03 & 0.83 & 0.84 & 0.91 & 33.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

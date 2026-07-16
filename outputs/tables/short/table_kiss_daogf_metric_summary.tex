@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Mean KISS-ICP + DA-OGF localization metrics over the evaluated road records. ATE values are in metres; RPE_t is KITTI translational drift percentage; RPE_r is rotational drift in deg/100 m; Scale is the Sim(3) alignment scale.}
+\label{tab:kiss_daogf_metric_summary}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{ATE(Sim3)} & \textbf{ATE(SE3)} & \textbf{RPE_t} & \textbf{RPE_r} & \textbf{Scale} \\
+\midrule
+  OXTS/IMU Only & 1.07 & 1.13 & 4.20 & 1.61 & 0.999 \\
+  KISS-ICP LiDAR & 0.83 & 0.99 & 1.89 & 0.75 & 0.997 \\
+  KISS-DAOGF/Analytical & 0.77 & 0.85 & 2.85 & 1.05 & 0.998 \\
+  KISS-DAOGF/EKF & 1.04 & 1.10 & 4.09 & 1.60 & 0.999 \\
+  KISS-DAOGF/Clean MLP & 0.79 & 0.89 & 2.07 & 0.92 & 0.999 \\
+  KISS-DAOGF/Robust MLP & 0.82 & 0.93 & 1.92 & 0.89 & 1.000 \\
+  KISS-DAOGF/OOD-Guarded MLP & 0.64 & 0.71 & 2.24 & 0.96 & 1.000 \\
+  KISS-DAOGF & 0.63 & 0.73 & 2.01 & 0.85 & 0.998 \\
+\bottomrule
+\end{tabular}
+\end{table}

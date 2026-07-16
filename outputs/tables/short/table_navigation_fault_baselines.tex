@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{固定LOO协议下导航容错基线与DA-OGF对比。数值为四条序列及对应退化等级的平均ATE(Sim3)。}
+\label{tab:navigation_fault_baselines}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{EKF} & \textbf{Fault-aware EKF} & \textbf{Adaptive KF} & \textbf{Robust MLP} & \textbf{DA-OGF} \\
+\midrule
+  Clean & 1.97 & 1.97 & 1.97 & 1.74 & 1.61 \\
+  Velocity noise & 1.97 & 1.97 & 1.97 & 1.74 & 1.61 \\
+  Gyro bias & 27.54 & 27.54 & 27.54 & 16.84 & 17.47 \\
+  GPS/OXTS dropout & 27.64 & 27.62 & 27.45 & 4.38 & 4.41 \\
+  All degraded & 19.05 & 19.04 & 18.99 & 7.66 & 7.83 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

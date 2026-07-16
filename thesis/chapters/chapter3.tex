@@ -1,0 +1,159 @@
+% !TEX root = ../main.tex
+
+\chapter{KISS-ICP与DA-OGF风险融合方法}
+
+\section{方法总览}
+
+本文系统由三部分组成：KISS-ICP LiDAR前端、OXTS/IMU导航先验和DA-OGF风险融合头。
+KISS-ICP负责从点云序列估计LiDAR运动，OXTS/IMU提供车辆运动先验，DA-OGF根据帧级风险
+选择融合策略。图\ref{fig:method_overview}给出总体流程。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=1.3cm and 1.3cm,
+  block/.style={draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.7cm},
+  small/.style={draw, rounded corners, align=center, minimum height=0.75cm, minimum width=2.5cm},
+  arrow/.style={-Latex, thick}
+]
+\node[block] (lidar) {Velodyne\\point clouds};
+\node[block, right=of lidar] (kiss) {KISS-ICP\\LiDAR poses};
+\node[block, right=of kiss] (delta) {LiDAR increments\\$T^{lidar}_{k-1,k}$};
+\node[block, below=of lidar] (oxts) {OXTS/GNSS-IMU\\navigation prior};
+\node[block, right=of oxts] (nav) {Navigation increments\\$T^{nav}_{k-1,k}$};
+\node[block, right=of nav] (router) {DA-OGF\\risk router};
+\node[small, above right=0.7cm and 1.0cm of router] (mlp) {Clean/Robust\\MLP};
+\node[small, right=1.0cm of router] (geo) {KISS geometry\\guard};
+\node[small, below right=0.7cm and 1.0cm of router] (fallback) {Analytical/EKF\\fallback};
+\node[block, right=4.2cm of router] (pose) {Fused pose\\trajectory};
+
+\draw[arrow] (lidar) -- (kiss);
+\draw[arrow] (kiss) -- (delta);
+\draw[arrow] (oxts) -- (nav);
+\draw[arrow] (delta) -- (router);
+\draw[arrow] (nav) -- (router);
+\draw[arrow] (router) -- (mlp);
+\draw[arrow] (router) -- (geo);
+\draw[arrow] (router) -- (fallback);
+\draw[arrow] (mlp.east) -- (pose.north west);
+\draw[arrow] (geo.east) -- (pose.west);
+\draw[arrow] (fallback.east) -- (pose.south west);
+\end{tikzpicture}
+}
+\caption{KISS-ICP + DA-OGF总体架构}
+\label{fig:method_overview}
+\end{figure}
+
+\section{KISS-ICP LiDAR增量构造}
+
+KISS-ICP输出每一帧LiDAR在世界系下的全局位姿。为了与OXTS/IMU帧间先验融合，需要将其
+转换为相邻帧增量：
+\begin{equation}
+T^{lidar}_{k-1,k} = (T^{kiss}_{W,k-1})^{-1}T^{kiss}_{W,k}.
+\end{equation}
+该增量经过外参转换后与OXTS/IMU增量处于同一融合坐标系。本文代码中，KISS前端模块负责将
+KISS-ICP位姿替换为融合缓存中的LiDAR分支，KISS-DAOGF工具模块负责验证缓存确实使用
+KISS-ICP前端，主评估脚本负责训练和评估KISS-DAOGF主线。
+
+由于当前缓存不直接包含KISS-ICP内部残差、协方差和局部地图退化指标，本文使用LiDAR增量与
+OXTS/IMU增量之间的不一致量作为质量代理。后续若接入KISS-ICP原生质量指标，可以更准确地
+识别走廊、平面和重复结构等LiDAR几何退化。
+
+\section{SE(3)融合模型}
+
+设OXTS/IMU提供的帧间增量为$T^{nav}_{k-1,k}$，KISS-ICP提供的LiDAR增量为
+$T^{lidar}_{k-1,k}$。融合头输出权重$\alpha_k\in[0,1]$，其中$\alpha_k=0$
+表示完全信任导航先验，$\alpha_k=1$表示完全信任LiDAR几何。融合增量写为
+\begin{equation}
+T^{fuse}_{k-1,k} =
+T^{nav}_{k-1,k}
+\Exp\left(
+\alpha_k
+\Log\left((T^{nav}_{k-1,k})^{-1}T^{lidar}_{k-1,k}\right)
+\right).
+\label{eq:se3_fusion}
+\end{equation}
+该形式在SE(3)流形上插值，避免直接欧氏相加破坏旋转矩阵结构。
+为处理旋转退化和平移退化不同步的问题，本文进一步将标量权重扩展为分离权重：
+\begin{equation}
+t^{fuse}_{k-1,k} =
+(1-\alpha^t_k)t^{nav}_{k-1,k}+\alpha^t_k t^{lidar}_{k-1,k},
+\quad
+R^{fuse}_{k-1,k} =
+R^{nav}_{k-1,k}
+\Exp\left(
+\alpha^R_k
+\Log\left((R^{nav}_{k-1,k})^\top R^{lidar}_{k-1,k}\right)
+\right).
+\label{eq:split_fusion}
+\end{equation}
+其中$\alpha^t_k$控制平移对KISS-ICP几何分支的信任，$\alpha^R_k$控制旋转对KISS-ICP
+几何分支的信任。式\eqref{eq:se3_fusion}是$\alpha^t_k=\alpha^R_k$时的特例。
+
+解析融合根据LiDAR质量代理量和两分支一致性计算$\alpha_k$；SE(3)-EKF将导航增量作为预测、
+LiDAR增量作为观测更新；MLP则从六维手工特征预测$\alpha_k$。六维特征为
+\begin{equation}
+x_k = [v^{nav}_k,\; v^{lidar}_k,\; q^{lidar}_k,\; \|\omega_k\|,\; \|v_k\|,\; \Delta t_k]^\top,
+\end{equation}
+其中$q^{lidar}_k$为LiDAR质量代理量，$v^{nav}_k$和$v^{lidar}_k$分别表示两分支运动尺度。
+
+\section{学习型融合与OOD检测}
+
+Clean MLP使用训练记录中的干净样本学习从特征到最优融合权重的映射。Robust MLP在训练时
+加入代表性退化样本，包括速度噪声、角速度零偏和GPS/OXTS dropout。训练目标是最小化预测
+权重对应的帧间平移误差，使模型学习何时应偏向导航先验、何时应偏向KISS-ICP几何分支。
+
+为了避免MLP在训练分布外裸奔，本文使用Mahalanobis距离作为轻量OOD检测器。设训练特征均值
+为$\mu$，协方差为$\Sigma$，测试样本$x_k$的距离为
+\begin{equation}
+d_M(x_k)=
+\sqrt{(x_k-\mu)^\top \Sigma^{-1}(x_k-\mu)}.
+\end{equation}
+阈值取训练距离的95\%分位数。若$d_M(x_k)$超过阈值，说明当前帧与训练分布差异较大，
+不应直接使用Clean MLP。
+
+\section{DA-OGF风险路由}
+
+DA-OGF的核心是先判断风险来源，再选择融合分支。其路由逻辑如下：
+
+\begin{enumerate}
+\item {\bfseries 已知导航退化}：若导航速度接近零而KISS-ICP仍观察到明显运动，则判定为
+GPS/OXTS速度中断签名，使用Robust MLP。
+\item {\bfseries LiDAR几何退化}：若LiDAR质量代理量过大，或未来接入的平面化、重复结构
+指标超过阈值，则降低LiDAR权重，使用导航守护或解析/EKF回退。
+\item {\bfseries 持续gyro bias风险}：计算OXTS/IMU旋转增量与KISS-ICP旋转增量之间的滚动
+旋转创新，若短窗均值持续偏移，则触发gyro-bias guard，更新轻量gyro-bias state，并通过
+旋转/平移分离权重优先修正旋转分量。
+\item {\bfseries 动态IMU风险}：若角速度或速度处于高动态区间，则将其作为减少学习分支
+裸用的风险信号；当KISS-ICP质量仍可靠时转向KISS几何分支，若几何也不可靠，则降低学习
+权重或回退到解析/EKF分支。完整状态模型仍是后续扩展方向。
+\item {\bfseries 未知OOD}：若Mahalanobis距离超过阈值，但无已知退化签名，则优先检查
+KISS-ICP质量。几何可靠时使用几何回退，否则使用解析或EKF分支。
+\item {\bfseries 分布内正常帧}：使用Clean MLP或Robust MLP输出的融合权重。
+\end{enumerate}
+
+其中gyro-bias guard使用的是轻量零偏代理而不是完整IMU预积分零偏状态。设两分支旋转增量为
+$R^{nav}_{k-1,k}$和$R^{lidar}_{k-1,k}$，则帧级旋转创新率为
+\begin{equation}
+e^R_k = \frac{\Log\left((R^{nav}_{k-1,k})^\top R^{lidar}_{k-1,k}\right)}{\Delta t_k}.
+\end{equation}
+对$e^R_k$取滚动窗口均值并计算范数，若超过阈值则认为存在持续旋转偏置风险。
+本文同时维护指数滑动零偏状态
+\begin{equation}
+\hat b^g_k=(1-\eta)\hat b^g_{k-1}+\eta e^R_k,
+\quad
+\tilde R^{nav}_{k-1,k}=R^{nav}_{k-1,k}\Exp(\hat b^g_k\Delta t_k),
+\end{equation}
+并在gyro-bias guard触发时用$\tilde R^{nav}_{k-1,k}$参与式\eqref{eq:split_fusion}。
+该设计不等价于完整因子图或预积分零偏估计，但能在轻量后处理框架中抑制持续旋转创新。
+
+这一机制使DA-OGF不同于朴素的Robust+OOD串联。已知退化不应被简单回退到解析规则；未知OOD
+也不应固定回退到某一个分支，而应结合KISS-ICP几何质量和旋转创新状态选择可信分支。
+
+\section{本章小结}
+
+本章给出了KISS-ICP + DA-OGF方法。KISS-ICP提供强LiDAR增量，OXTS/IMU提供导航先验，
+SE(3)插值提供统一融合接口，MLP学习分布内权重，Mahalanobis距离识别未知OOD，DA-OGF
+根据退化类型选择MLP、KISS几何或可解释回退。下一章将验证该架构在公开道路数据和可控退化
+场景中的效果。

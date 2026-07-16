@@ -1,0 +1,249 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+
+\title{DA-OGF: Risk-Aware LiDAR-OXTS/IMU Fusion for Robust Urban Localization under Degradation}
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents DA-OGF, a lightweight degradation-aware and out-of-distribution guarded fusion layer for LiDAR-OXTS/IMU urban localization. Rather than replacing a full LiDAR-inertial odometry or SLAM system, DA-OGF is placed on top of a KISS-ICP LiDAR frontend and an OXTS/IMU navigation prior. It asks a deployment-oriented question: when should a localization system preserve the strong geometry branch, when should it use learned fusion, and when should it fall back to an interpretable protected branch? The method separates known navigation-prior degradation, LiDAR-quality risk, persistent gyro-bias risk, high-dynamic IMU risk, and unknown OOD scene shift. It also splits the fusion trust into translation and rotation weights so that rotational and translational risks can be handled differently. On a seven-record KITTI short protocol, KISS-DAOGF obtains a mean ATE(Sim3) of 0.63 m, compared with 0.83 m for KISS-ICP LiDAR and 1.07 m for the OXTS/IMU prior. The strongest evidence is failure protection rather than universal dominance: the worst clean short-record ATE is reduced from 2.63 m with KISS-ICP to 1.62 m with DA-OGF. Strong GPS/OXTS dropout and long-sequence results expose remaining state-estimation limits and motivate future integration with long-horizon estimators.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LiDAR-IMU localization, robust fusion, out-of-distribution detection, sensor degradation, autonomous driving.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Robust localization for autonomous vehicles and mobile sensing systems is not only a problem of minimizing average error on clean data. A deployable system must also know when a sensor or model should not be trusted. LiDAR scan matching provides strong geometric constraints, but it can become unreliable in sparse highway scenes, repetitive structures, dynamic traffic, or locally degenerate geometry. Navigation priors from OXTS/GNSS-IMU systems provide smooth motion information, but they can suffer from dropout, bias, or degraded satellite conditions. Learned fusion heads can exploit nonlinear context, but they can fail under distribution shift.
+
+Modern LiDAR and LiDAR-inertial odometry systems such as LOAM, LIO-SAM, FAST-LIO2, and KISS-ICP have shown that strong geometric frontends and local mapping are essential for accurate localization \cite{zhang2014loam,shan2020lio,xu2022fastlio2,vizzo2023kiss}. This paper does not claim to replace those systems. Instead, it studies a narrower and more workshop-suitable question: given a KISS-ICP LiDAR frontend and an OXTS/IMU navigation prior, can a lightweight fusion layer reduce failures by routing each frame according to risk?
+
+We propose DA-OGF, a degradation-aware OOD-guarded fusion strategy. Its contribution is not simply to add a multi-layer perceptron (MLP) or a Mahalanobis OOD detector. DA-OGF separates several risk sources that require different responses: known navigation-prior dropout, LiDAR-quality risk, persistent gyro-bias risk, high-dynamic IMU risk, and unknown OOD scene shift. It then chooses whether to preserve KISS-ICP, use learned fusion, apply split translation/rotation trust, or fall back to an interpretable branch.
+
+Under a seven-record KITTI short protocol, DA-OGF improves the average and worst short-record ATE relative to KISS-ICP and the OXTS/IMU prior. Strong GPS/OXTS dropout and full-protocol long sequences expose remaining limitations. We therefore report both positive and negative results, and leave FAST-LIO2, LIO-SAM, and factor-graph comparisons outside the result table until they are independently run under the same protocol.
+
+The main contributions are:
+\begin{itemize}
+  \item a risk-routed LiDAR-OXTS/IMU fusion layer on top of a KISS-ICP frontend;
+  \item a split translation/rotation trust allocation with a lightweight gyro-bias guard;
+  \item a reproducible seven-record KITTI short protocol with main ATE, SE(3)/RPE diagnostics, route-quality metrics, and OOD pressure testing;
+  \item an explicit limitation analysis that identifies long-state-estimation and strong-dropout failures instead of hiding them.
+\end{itemize}
+
+\section{Method}
+
+\subsection{Frame-to-frame Fusion}
+
+Let $T^{nav}_{k-1,k}\in SE(3)$ denote the relative motion from the OXTS/IMU navigation prior and $T^{lidar}_{k-1,k}$ denote the KISS-ICP LiDAR motion estimate. A scalar SE(3) interpolation baseline is
+\begin{equation}
+T^{fuse}_{k-1,k}
+=T^{nav}_{k-1,k}
+\mathrm{Exp}\left(\alpha_k
+\mathrm{Log}\left((T^{nav}_{k-1,k})^{-1}T^{lidar}_{k-1,k}\right)\right),
+\end{equation}
+where $\alpha_k=0$ trusts the navigation prior and $\alpha_k=1$ trusts the LiDAR branch. DA-OGF extends this scalar trust into split translation and rotation weights:
+\begin{align}
+t^{fuse}_{k-1,k} &=(1-\alpha^t_k)t^{nav}_{k-1,k}+\alpha^t_k t^{lidar}_{k-1,k},\\
+R^{fuse}_{k-1,k} &=R^{nav}_{k-1,k}
+\mathrm{Exp}\left(\alpha^R_k
+\mathrm{Log}\left((R^{nav}_{k-1,k})^T R^{lidar}_{k-1,k}\right)\right).
+\end{align}
+This allows the system to reduce navigation rotation trust during gyro-bias risk without necessarily changing translation trust in the same way.
+
+\subsection{Risk Routing}
+
+For a frame-level feature vector $x_k$, the training distribution is summarized by mean $\mu$ and covariance $\Sigma$. Unknown OOD risk is detected with the Mahalanobis distance
+\begin{equation}
+d_M(x_k)=\sqrt{(x_k-\mu)^T\Sigma^{-1}(x_k-\mu)}.
+\end{equation}
+The threshold is the 95th percentile of training distances in each leave-one-record-out fold.
+
+Known navigation dropout is handled before generic OOD fallback. If OXTS velocity dropout is detected, DA-OGF routes the frame to the degradation-augmented MLP branch and uses an episode guard to avoid frame-to-frame oscillation inside the same dropout interval. LiDAR-quality risk is triggered by KISS-derived registration quality channels such as registration RMSE, fitness, inlier ratio, condition number, and covariance trace when available; otherwise the system falls back to a LiDAR-navigation disagreement proxy.
+
+Persistent gyro-bias risk is estimated by a rolling rotational innovation:
+\begin{equation}
+e^R_k=\frac{\mathrm{Log}((R^{nav}_{k-1,k})^T R^{lidar}_{k-1,k})}{\Delta t_k},
+\quad
+s^g_k=\left\|\frac{1}{W}\sum_{j=k-W+1}^{k}e^R_j\right\|_2 .
+\end{equation}
+If $s^g_k$ exceeds a threshold, DA-OGF activates a gyro-bias guard, updates a lightweight bias proxy $\hat b^g_k$, and adjusts $\alpha^R_k$ more aggressively than $\alpha^t_k$.
+
+The routing order is:
+\begin{enumerate}
+  \item known navigation dropout branch;
+  \item LiDAR-quality protection branch;
+  \item gyro-bias guard;
+  \item high-dynamic IMU-risk branch;
+  \item unknown OOD fallback;
+  \item in-distribution learned fusion.
+\end{enumerate}
+Low-risk frames can preserve the KISS-ICP geometry branch, which is important because a strong LiDAR frontend should not be disturbed when it is already reliable.
+
+\section{Experiments}
+
+\subsection{Protocol}
+
+The main evaluation uses KITTI odometry records 00, 01, 02, 04, 05, 06, and 07. Each record contributes its first 500 frames, except record 04, which uses its available 271 frames. Learning methods use a fixed leave-one-record-out protocol: the test record is never used for training. KITTI results use ATE(Sim3) as the primary metric and report ATE(SE3), translational RPE, rotational RPE, and Sim(3) scale as supporting diagnostics. Hilti Run2 is used only as a 300-frame external OOD pressure test with ATE(SE3), not as a complete cross-dataset benchmark.
+
+All point-cloud methods in the main table share the same KISS-ICP frontend cache. The compared fusion heads are OXTS/IMU only, KISS-ICP LiDAR only, analytical fusion, SE(3)-EKF fusion, clean MLP, robust MLP, OOD-guarded MLP, and full KISS-DAOGF. External strong baselines such as FAST-LIO2 and LIO-SAM are not reported here because the corresponding trajectories have not yet been independently exported under the same sequence-prefix and alignment protocol.
+
+\subsection{Main Short-Protocol Results}
+
+Table~\ref{tab:main} summarizes the seven-record short protocol. DA-OGF improves the mean ATE(Sim3) from 0.83 m for KISS-ICP LiDAR and 1.07 m for OXTS/IMU only to 0.63 m. The most important evidence is the worst short-record behavior: KISS-ICP reaches 2.63 m on record 01, while DA-OGF reduces that case to 1.62 m. On records where KISS-ICP is already very strong, DA-OGF can be worse than KISS-ICP; this is a limitation and motivates the low-intervention routing objective.
+
+\begin{table*}[t]
+\centering
+\caption{Seven-record KITTI short-protocol results. Values are ATE(Sim3) in metres.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & 00 & 01 & 02 & 04 & 05 & 06 & 07 & Mean\\
+\midrule
+OXTS/IMU Only & 1.01 & 1.59 & 1.60 & 0.20 & 0.79 & 1.44 & 0.86 & 1.07\\
+KISS-ICP LiDAR & 0.45 & 2.63 & 0.41 & 0.20 & 0.22 & 1.72 & 0.16 & 0.83\\
+Analytical & 0.56 & 1.65 & 0.92 & 0.14 & 0.42 & 1.27 & 0.46 & 0.77\\
+SE(3)-EKF & 1.00 & 1.49 & 1.46 & 0.21 & 0.78 & 1.46 & 0.86 & 1.04\\
+Clean MLP & 0.44 & 2.62 & 0.48 & 0.17 & 0.30 & 1.17 & 0.32 & 0.79\\
+Robust MLP & 0.43 & 2.63 & 0.44 & 0.17 & 0.32 & 1.50 & 0.28 & 0.82\\
+OOD-Guarded MLP & 0.43 & 1.65 & 0.44 & 0.17 & 0.32 & 1.16 & 0.29 & 0.64\\
+KISS-DAOGF & 0.54 & 1.62 & 0.45 & 0.26 & 0.36 & 0.93 & 0.27 & 0.63\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:metrics} shows that the Sim(3) result is not obtained by abnormal scale correction: all scale values remain close to one. DA-OGF has lower ATE(SE3) than KISS-ICP LiDAR, while its translational RPE is close to the KISS-ICP value.
+
+\begin{table}[t]
+\centering
+\caption{Mean localization metrics over the seven KITTI short records.}
+\label{tab:metrics}
+{\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & ATE-Sim & ATE-SE & RPE$_t$ & RPE$_r$\\
+\midrule
+OXTS/IMU & 1.07 & 1.13 & 4.20 & 1.61\\
+KISS-ICP & 0.83 & 0.99 & 1.89 & 0.75\\
+OOD-MLP & 0.64 & 0.71 & 2.24 & 0.96\\
+KISS-DAOGF & 0.63 & 0.73 & 2.01 & 0.85\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Degradation and Route Diagnostics}
+
+Table~\ref{tab:degradation} gives selected degradation results. DA-OGF remains stable under small velocity noise. Under medium and strong gyro bias, it avoids the worst Robust-MLP failures. However, strong GPS/OXTS dropout remains an important limitation: robust MLP has lower average ATE in these controlled dropout settings, while DA-OGF's episode guard mainly ensures correct routing rather than solving long-state drift.
+
+\begin{table}[t]
+\centering
+\caption{Selected controlled navigation-degradation results. Values are mean ATE(Sim3) in metres.}
+\label{tab:degradation}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Type & Level & KISS & Robust & DA-OGF\\
+\midrule
+Clean & -- & 0.83 & 0.82 & 0.63\\
+Velocity & $\sigma=0.10$ m/s & 0.83 & 0.83 & 0.64\\
+Gyro bias & 0.05 rad/s & 0.83 & 5.87 & 2.97\\
+Gyro bias & 0.10 rad/s & 0.83 & 11.84 & 5.70\\
+GPS dropout & 30s/5s & 0.83 & 0.75 & 1.40\\
+GPS dropout & 30s/20s & 0.83 & 0.71 & 2.12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Route diagnostics show that the method is good at identifying known dropout episodes, but not yet a complete general degradation detector. In the controlled grid, GPS/OXTS dropout has 100.0\% frame recall and 100.0\% episode recall, with 0.0\% misfallback. Gyro-bias route F1 is 66.7\%, while velocity-noise F1 is 0.0\% because the router treats small velocity noise as an in-distribution perturbation rather than a branch-changing degradation class.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{assets/fig_kiss_daogf_degradation-1.png}
+\caption{KISS-DAOGF under controlled navigation degradation. The figure is retained as a diagnostic plot rather than a claim of universal dominance.}
+\label{fig:degradation}
+\end{figure}
+
+\subsection{External OOD Pressure Test}
+
+Table~\ref{tab:hilti} summarizes the Hilti Run2 pressure test. DA-OGF marks the 300-frame prefix as OOD, but fixed analytical fallback is not the best response. A diagnostic DA-OGF/Geo variant that falls back to the LiDAR geometry branch when OOD and geometry quality is reliable matches the LiDAR-only ATE. This supports the core motivation: OOD detection is not enough; the system must also choose the right trusted branch.
+
+\begin{table}[t]
+\centering
+\caption{Hilti Run2 external OOD pressure test over 300 frames. ATE is SE(3), without scale alignment.}
+\label{tab:hilti}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Method & ATE & OOD rate\\
+\midrule
+Prior & 0.57 & --\\
+LiDAR geometry & 0.38 & --\\
+Robust MLP & 0.49 & --\\
+DA-OGF & 0.65 & 100\%\\
+DA-OGF/Geo & 0.38 & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+DA-OGF is best interpreted as a risk-protection layer on top of a strong geometry frontend, not as a complete LiDAR-inertial odometry or SLAM replacement. The strongest missing comparisons are FAST-LIO2, LIO-SAM, and a robust factor-graph or adaptive-KF baseline, all evaluated under the same sequence prefix, coordinate frame, and alignment protocol. These comparisons are left outside the result table until corresponding trajectories are independently generated.
+
+The full-protocol results are also important. In the current four-record long-sequence boundary test, DA-OGF does not improve the mean ATE over KISS-ICP. This indicates that the current module is a short-window risk router, not a replacement for long-horizon state estimation. Strong GPS/OXTS dropout further exposes that correct route classification does not automatically imply bounded drift; future work should connect the router to IMU preintegration, factor-graph bias states, or stronger episode-level constraints.
+
+\section{Conclusion}
+
+DA-OGF provides a lightweight risk-aware fusion layer for LiDAR-OXTS/IMU localization on top of a KISS-ICP frontend. On the seven-record KITTI short protocol, it reduces mean ATE(Sim3) relative to KISS-ICP and OXTS/IMU baselines and lowers the worst clean short-record error. The method's value is best framed as failure protection and interpretable branch selection under degradation and OOD, not as a replacement for mature LIO/SLAM systems. Future work will add independently run strong baselines, expand the Hilti or non-road evaluation, and connect the router to longer-horizon state estimation.
+
+% IEEEtran's documented last-page reference-column break; recheck if references change.
+\IEEEtriggeratref{10}
+\begin{thebibliography}{99}
+
+\bibitem{besl1992icp}
+P. J. Besl and N. D. McKay, ``A method for registration of 3-D shapes,'' \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. 14, no. 2, pp. 239--256, 1992.
+
+\bibitem{zhang2014loam}
+J. Zhang and S. Singh, ``LOAM: Lidar odometry and mapping in real-time,'' in \emph{Robotics: Science and Systems}, 2014.
+
+\bibitem{shan2020lio}
+T. Shan, B. Englot, D. Meyers, W. Wang, C. Ratti, and D. Rus, ``LIO-SAM: Tightly-coupled lidar inertial odometry via smoothing and mapping,'' in \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems}, 2020.
+
+\bibitem{xu2022fastlio2}
+W. Xu, Y. Cai, D. He, J. Lin, and F. Zhang, ``FAST-LIO2: Fast direct LiDAR-inertial odometry,'' \emph{IEEE Transactions on Robotics}, vol. 38, no. 4, pp. 2053--2073, 2022.
+
+\bibitem{vizzo2023kiss}
+I. Vizzo, T. Guadagnino, B. Mersch, L. Wiesmann, and C. Stachniss, ``KISS-ICP: In defense of point-to-point ICP -- simple, accurate, and robust registration if done the right way,'' \emph{IEEE Robotics and Automation Letters}, vol. 8, no. 2, pp. 1029--1036, 2023.
+
+\bibitem{mourikis2007msckf}
+A. I. Mourikis and S. I. Roumeliotis, ``A multi-state constraint Kalman filter for vision-aided inertial navigation,'' in \emph{IEEE International Conference on Robotics and Automation}, 2007.
+
+\bibitem{forster2017imu}
+C. Forster, L. Carlone, F. Dellaert, and D. Scaramuzza, ``On-manifold preintegration for real-time visual-inertial odometry,'' \emph{IEEE Transactions on Robotics}, vol. 33, no. 1, pp. 1--21, 2017.
+
+\bibitem{barfoot2017}
+T. D. Barfoot, \emph{State Estimation for Robotics}. Cambridge University Press, 2017.
+
+\bibitem{geiger2012kitti}
+A. Geiger, P. Lenz, and R. Urtasun, ``Are we ready for autonomous driving? The KITTI vision benchmark suite,'' in \emph{IEEE Conference on Computer Vision and Pattern Recognition}, 2012.
+
+\bibitem{helmberger2022hilti}
+M. Helmberger, K. Morin, B. Berner, N. Kumar, G. Cioffi, and D. Scaramuzza, ``The Hilti SLAM Challenge Dataset,'' \emph{IEEE Robotics and Automation Letters}, vol. 7, no. 3, pp. 7518--7525, 2022.
+
+\bibitem{umeyama1991}
+S. Umeyama, ``Least-squares estimation of transformation parameters between two point patterns,'' \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. 13, no. 4, pp. 376--380, 1991.
+
+\end{thebibliography}
+
+\end{document}

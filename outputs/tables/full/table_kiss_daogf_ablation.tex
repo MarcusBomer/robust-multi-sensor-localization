@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{KISS-ICP + DA-OGF component ablation. All point-cloud branches use KISS-ICP; values are mean ATE(Sim3) in metres over the listed records and degradation levels.}
+\label{tab:kiss_daogf_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{KISS-ICP} & \textbf{Clean MLP} & \textbf{Robust MLP} & \textbf{OOD-guarded} & \textbf{DA-OGF} & \textbf{$\Delta_{\text{DA}}$ vs KISS \%} \\
+\midrule
+  Clean & 2.76 & 3.43 & 4.05 & 3.46 & 2.82 & +2.2 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

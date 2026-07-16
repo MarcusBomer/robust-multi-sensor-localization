@@ -1,0 +1,20 @@
+# Training config for TinyFusionMLP — fast settings for quick iteration.
+data_root: "../dataset"
+
+sequence:
+  id: "07"
+  dir: "07"
+  calib: "07/calib.txt"
+  times: "07/times.txt"
+
+ground_truth: "ground truth/07.txt"
+
+raw_data:
+  sync_dir: "07 raw data/2011_09_30_drive_0027_sync"
+
+imu_lidar:
+  max_points_per_cloud: 500   # small for fast training
+  icp_iterations: 5
+  z_clip_m: 3.0
+  seed: 0
+  max_frames: 200  # training samples
