@@ -3,7 +3,7 @@
 研究型个人作品集项目 / 硕士论文实验代码：
 **面向城市道路退化场景的 LiDAR-OXTS/IMU 风险感知融合定位**
 
-> 老师审查建议先看：[PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md)。该文件按“论文、代码、实验结果、复现入口”的顺序整理了审查路径。
+> 建议先看：[PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md)。该文件按“论文、代码、实验结果、复现入口”的顺序整理了审查路径。
 >
 > 公开仓库保留源代码、测试、配置、论文材料与紧凑的实验结果；KITTI 原始数据、Hilti bag、模型缓存和本地环境不随仓库分发。数据目录与下载要求见 [DATA_LAYOUT.md](DATA_LAYOUT.md) 和 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)。
 
