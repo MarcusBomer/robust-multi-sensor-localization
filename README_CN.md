@@ -2,12 +2,14 @@
 
 [English](README.md) | 中文
 
-研究型个人作品集项目 / 硕士论文实验代码：
+研究型独立项目，附技术报告和可复现实验代码：
 **面向城市道路退化场景的 LiDAR-OXTS/IMU 风险感知融合定位**
 
-> 建议先看：[PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md)。该文件按“论文、代码、实验结果、复现入口”的顺序整理了审查路径。
+> 建议先看：[PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md)。该文件按“技术报告、代码、实验结果、复现入口”的顺序整理了审查路径。
 >
-> 公开仓库保留源代码、测试、配置、论文材料与紧凑的实验结果；KITTI 原始数据、Hilti bag、模型缓存和本地环境不随仓库分发。数据目录与下载要求见 [DATA_LAYOUT.md](DATA_LAYOUT.md) 和 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)。
+> 公开仓库保留源代码、测试、配置、技术报告材料与紧凑的实验结果；KITTI 原始数据、Hilti bag、模型缓存和本地环境不随仓库分发。数据目录与下载要求见 [DATA_LAYOUT.md](DATA_LAYOUT.md) 和 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)。
+
+本仓库记录一个独立研究项目。其结果是可复现实验发现，不是同行评审论文或可直接部署的生产级 SLAM 系统。
 
 本项目研究一个实际部署问题：城市道路定位中，OXTS/GNSS-IMU 导航先验、
 KISS-ICP LiDAR 几何前端和学习型融合模型都会在特定场景下失效。核心方法为
@@ -35,7 +37,7 @@ DA-OGF 并不总是优于单独几何前端。因此项目不应被包装成完�
 - **边界分析充分**：不仅报告有效结果，也明确指出 full protocol 长时一致性、
   部分短段不优于 KISS-ICP、轻量 gyro-bias state 的状态建模边界、Hilti 非道路场景回退策略不足
   和当前 KISS-derived 质量字段仍不能替代 KISS-ICP 内部协方差/退化日志。
-- **可复现入口清晰**：主要实验脚本、输出 JSON、LaTeX 表格和论文 PDF 均保留。
+- **可复现入口清晰**：主要实验脚本、输出 JSON、LaTeX 表格和技术报告 PDF 均保留。
 
 ## 核心结论
 
@@ -103,7 +105,7 @@ pip install -e ".[dev]"
 
 数据要求：
 
-- KITTI odometry: 当前本地协议已接入 00、01、02、04、05、06、07；原始数据不包含在本仓库中。论文现有主表仍是 00、05、06、07 的旧四段结果，新增序列需要重跑后再写入论文。
+- KITTI odometry: 当前本地协议已接入 00、01、02、04、05、06、07；原始数据不包含在本仓库中。技术报告现有主表仍是 00、05、06、07 的旧四段结果，新增序列需要重跑后再写入技术报告。
 - 可选外部验证：Hilti 2021 `uzh_tracking_area_run2.bag`
 - 默认读取项目内 `dataset/`；也可设置 `MSLOC_DATA_ROOT` 指向其他 KITTI 数据根目录
 - 本地数据目录说明见：[DATA_LAYOUT.md](DATA_LAYOUT.md)
@@ -123,7 +125,7 @@ python scripts/build_kiss_daogf_cache.py
 python scripts/run_kiss_daogf_evaluation.py
 ```
 
-论文编译：
+技术报告编译：
 
 ```bash
 cd thesis
@@ -139,7 +141,7 @@ xelatex -interaction=nonstopmode main.tex
 ## 作品集阅读路径
 
 - 项目摘要：[docs/portfolio_summary.md](docs/portfolio_summary.md)
-- 论文 PDF：[thesis/main.pdf](thesis/main.pdf)
+- 技术报告 PDF：[thesis/main.pdf](thesis/main.pdf)
 - 主方法实现与实验脚本：`scripts/run_kiss_daogf_evaluation.py`
 - 统一评估结果：`outputs/kiss_daogf_results_short.json`
 - KISS-DAOGF 主表：`outputs/tables/short/table_kiss_daogf_main.tex`
