@@ -2,12 +2,14 @@
 
 [English](README.md) | [中文](README_CN.md)
 
-Research-oriented personal portfolio project / master's-thesis experiment code:
+Research-oriented independent project with a technical report and reproducible experiment code:
 **Risk-Aware LiDAR-OXTS/IMU Fusion Localization for Degraded Urban-Road Scenarios**
 
-> For a structured review, start with [PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md), which organizes the reading path through the manuscript, code, experiment results, and reproduction entry points.
+> For a structured review, start with [PROJECT_REVIEW_GUIDE.md](PROJECT_REVIEW_GUIDE.md), which organizes the reading path through the technical report, code, experiment results, and reproduction entry points.
 >
-> This public repository contains source code, tests, configurations, manuscript materials, and compact experiment artifacts. Raw KITTI data, Hilti bags, model caches, and local environments are not redistributed. See [DATA_LAYOUT.md](DATA_LAYOUT.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the data layout and download requirements.
+> This public repository contains source code, tests, configurations, technical-report materials, and compact experiment artifacts. Raw KITTI data, Hilti bags, model caches, and local environments are not redistributed. See [DATA_LAYOUT.md](DATA_LAYOUT.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the data layout and download requirements.
+
+This repository documents an independent research project. Its results are reproducible experimental findings, not a peer-reviewed publication or a production-ready SLAM system.
 
 This project studies a practical deployment problem: the OXTS/GNSS-IMU navigation prior, the KISS-ICP LiDAR geometric frontend, and learned fusion models can each fail under particular urban-road conditions. Its core method is **KISS-DAOGF** (KISS-ICP + Degradation-Aware OOD-Guarded Fusion). Learned fusion is used for nominal in-distribution frames; observable GPS/OXTS velocity outages are handled by a degradation-trained MLP; LiDAR geometric degradation reduces reliance on the geometric branch; persistent gyroscope bias is handled by a rolling-rotation-innovation trigger, a gyro-bias guard, and a lightweight gyro-bias state; rotation and translation fusion weights are separated; and unknown out-of-distribution frames trigger an interpretable Mahalanobis-OOD fallback to the geometric branch when KISS-ICP quality is reliable.
 
@@ -20,7 +22,7 @@ The most appropriate research framing is **a lightweight risk-protection layer o
 - **More complete degradation theme:** Supports OXTS velocity noise, gyroscope bias, and velocity outages, together with synthetic LiDAR random point loss, radial noise, planarization, and corridor-like lateral compression.
 - **Complete experiment chain:** The main line standardizes KISS-ICP as the point-cloud frontend and compares KISS-ICP LiDAR, Analytical, SE(3)-EKF, Clean/Robust MLP, OOD-Guarded MLP, and KISS-DAOGF.
 - **Explicit boundary analysis:** Reports useful cases while also documenting full-protocol long-horizon consistency, short segments where KISS-ICP wins, limits of the lightweight gyro-bias state, inadequate fallback behavior on non-road Hilti scenes, and the fact that current KISS-derived quality fields do not replace KISS-ICP internal covariance or degradation logs.
-- **Clear reproduction entry points:** Main experiment scripts, output JSON files, LaTeX tables, and manuscript PDFs are retained.
+- **Clear reproduction entry points:** Main experiment scripts, output JSON files, LaTeX tables, and technical-report PDFs are retained.
 
 ## Core Findings
 
@@ -87,7 +89,7 @@ pip install -e ".[dev]"
 
 Data requirements:
 
-- KITTI odometry: the local protocol includes 00, 01, 02, 04, 05, 06, and 07; raw data is not included in this repository. Existing manuscript main tables still report the legacy four-sequence 00/05/06/07 results; new sequences must be rerun before being added to the manuscript.
+- KITTI odometry: the local protocol includes 00, 01, 02, 04, 05, 06, and 07; raw data is not included in this repository. Existing technical-report main tables still report the legacy four-sequence 00/05/06/07 results; new sequences must be rerun before being added to the technical report.
 - Optional external validation: Hilti 2021 `uzh_tracking_area_run2.bag`
 - The default data root is the repository's `dataset/`; alternatively, set `MSLOC_DATA_ROOT` to another KITTI data root.
 - See [DATA_LAYOUT.md](DATA_LAYOUT.md) for the local data layout.
@@ -107,7 +109,7 @@ python scripts/build_kiss_daogf_cache.py
 python scripts/run_kiss_daogf_evaluation.py
 ```
 
-Compile the thesis:
+Compile the technical report:
 
 ```bash
 cd thesis
@@ -123,7 +125,7 @@ Run tests:
 ## Portfolio Reading Path
 
 - Project summary: [docs/portfolio_summary.md](docs/portfolio_summary.md)
-- Thesis PDF: [thesis/main.pdf](thesis/main.pdf)
+- Technical report PDF: [thesis/main.pdf](thesis/main.pdf)
 - Main method implementation and experiment script: `scripts/run_kiss_daogf_evaluation.py`
 - Unified evaluation results: `outputs/kiss_daogf_results_short.json`
 - KISS-DAOGF main table: `outputs/tables/short/table_kiss_daogf_main.tex`
